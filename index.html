@@ -7,747 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy: #1F3864;
-      --blue: #1155CC;
-      --blue-soft: #eef4ff;
-      --peach: #F8CBAD;
-      --peach-soft: #fdf2eb;
-      --brown: #833C0C;
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --surface-alt: #f9fafb;
-      --border: #BFBFBF;
-      --border-light: #E0E0E0;
-      --ink: #222222;
-      --ink-sec: #333333;
-      --muted: #5f6368;
-      --green-bg: #e8f5e9;
-      --green-ink: #1b5e20;
-      --green-border: #a5d6a7;
-      --amber-bg: #fff8e1;
-      --amber-ink: #8d4b00;
-      --amber-border: #ffe082;
-      --red-bg: #fdecea;
-      --red-ink: #8e1b1b;
-      --red-border: #f5c2c0;
-      --radius: 10px;
-      --radius-sm: 6px;
-      --shadow: 0 2px 8px rgba(31, 56, 100, 0.06);
-      --font: 'Sarabun', Tahoma, sans-serif;
-    }
-
-    * { box-sizing: border-box; font-family: var(--font); }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font);
-      font-size: 15px;
-      line-height: 1.65;
-    }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* Header */
-    .site-header {
-      background: var(--navy);
-      color: #ffffff;
-      border-bottom: 4px solid var(--peach);
-    }
-    .header-wrap {
-      max-width: 1560px;
-      width: 96%;
-      margin: 0 auto;
-      padding: 18px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .header-wrap h1 {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 700;
-    }
-    .header-wrap p {
-      margin: 4px 0 0;
-      font-size: 14px;
-      color: #dbe6f7;
-    }
-    .sheet-btn {
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(255,255,255,0.12);
-      color: #ffffff;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .sheet-btn:hover { background: rgba(255,255,255,0.22); }
-    .admin-unlock-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .pin-trigger-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.06);
-      color: rgba(255,255,255,0.55);
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .pin-trigger-btn:hover, .pin-trigger-btn:focus-visible {
-      background: rgba(255,255,255,0.16);
-      color: #ffffff;
-      border-color: rgba(255,255,255,0.45);
-      outline: none;
-    }
-    .pin-box {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.3);
-      padding: 4px 8px;
-      border-radius: 999px;
-    }
-    .pin-box.open { display: inline-flex; }
-    .pin-input {
-      width: 78px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      background: rgba(255,255,255,0.92);
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-      letter-spacing: 2px;
-    }
-    .pin-input:focus {
-      outline: 2px solid var(--peach);
-    }
-    .pin-input.pin-error {
-      border-color: #d93838;
-      background: #fdecea;
-    }
-    .sheet-unlocked-group {
-      display: none;
-      align-items: center;
-      gap: 6px;
-    }
-    .sheet-unlocked-group.unlocked { display: inline-flex; }
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-    .modal-bg.open { display: flex; }
-    .modal-box {
-      background: var(--surface);
-      border-radius: var(--radius);
-      max-width: 720px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 22px 24px;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.22);
-    }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px solid var(--border-light);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-    .modal-head h3 { margin: 0; font-size: 18px; color: var(--navy); }
-    .code-pre {
-      background: #1a202c;
-      color: #edf2f7;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 12.5px;
-      overflow-x: auto;
-      max-height: 210px;
-      white-space: pre;
-      line-height: 1.5;
-    }
-    .input-url {
-      width: 100%;
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-    }
-    .btn-navy {
-      padding: 8px 16px;
-      border-radius: var(--radius-sm);
-      border: none;
-      background: var(--navy);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .btn-navy:hover { background: #16294a; }
-    .btn-outline {
-      padding: 7px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
-    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
-
-    /* Primary Nav (4 Main Tabs) */
-    .top-nav {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border-light);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-    }
-    .top-nav-inner {
-      max-width: 1560px;
-      width: 96%;
-      margin: 0 auto;
-      padding: 0 20px;
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-    }
-    .main-tab-btn {
-      font-size: 15.5px;
-      font-weight: 700;
-      padding: 13px 20px;
-      border: none;
-      border-bottom: 3px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .main-tab-btn:hover { color: var(--navy); }
-    .main-tab-btn.active {
-      color: var(--navy);
-      border-bottom-color: var(--blue);
-      background: var(--blue-soft);
-    }
-
-    /* Sub-nav for Agencies */
-    .agency-bar {
-      background: #eef2f8;
-      border-bottom: 1px solid var(--border-light);
-      display: none;
-    }
-    .agency-bar.visible { display: block; }
-    .agency-bar-inner {
-      max-width: 1560px;
-      width: 96%;
-      margin: 0 auto;
-      padding: 10px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .agency-bar-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-right: 6px;
-    }
-    .agency-pill {
-      font-size: 14.5px;
-      font-weight: 700;
-      padding: 7px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-sec);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .agency-pill:hover { border-color: var(--blue); color: var(--blue); }
-    .agency-pill.active {
-      background: var(--navy);
-      color: #ffffff;
-      border-color: var(--navy);
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1560px;
-      width: 96%;
-      margin: 0 auto;
-      padding: 24px 20px;
-    }
-    .view-panel { display: none; }
-    .view-panel.active { display: block; }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-    .section-heading {
-      margin: 0 0 6px;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .section-sub {
-      margin: 0 0 18px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    /* Ecosystem Map (Upstream -> Midstream -> Downstream) */
-    .tier-block {
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      background: var(--surface);
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-    .tier-header {
-      background: var(--navy);
-      color: #ffffff;
-      padding: 11px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .tier-header.mid { background: #26487f; }
-    .tier-header.down { background: var(--brown); }
-    .tier-header h3 { margin: 0; font-size: 16px; font-weight: 700; }
-    .tier-header span { font-size: 13px; opacity: 0.92; }
-    .tier-body {
-      padding: 18px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 14px;
-    }
-    .flow-arrow {
-      text-align: center;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
-      margin: 6px 0 10px;
-    }
-
-    .node-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
-      background: var(--surface);
-      color: var(--ink);
-      text-align: left;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    a.node-card, button.node-card { cursor: pointer; }
-    a.node-card:hover, button.node-card:hover {
-      border-color: var(--blue);
-      box-shadow: 0 4px 12px rgba(17, 85, 204, 0.12);
-      transform: translateY(-1px);
-      text-decoration: none;
-    }
-    .node-card.internal-focus {
-      border: 2px solid var(--navy);
-      background: #f5f8ff;
-    }
-    .node-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .node-title { font-size: 15.5px; font-weight: 700; color: var(--navy); }
-    .node-tag {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .tag-internal { background: var(--navy); color: #ffffff; }
-    .tag-external { background: var(--peach-soft); color: var(--brown); border: 1px solid var(--peach); }
-    .tag-ref { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border-light); }
-    .node-desc { margin: 0; font-size: 13.5px; color: var(--ink-sec); }
-    .node-origin {
-      margin-top: 8px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border-light);
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    /* Agency Header Banner */
-    .agency-banner {
-      background: linear-gradient(135deg, var(--navy) 0%, #2b4c85 100%);
-      color: #ffffff;
-      border-radius: var(--radius);
-      padding: 20px 24px;
-      margin-bottom: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .agency-banner h2 { margin: 0 0 4px; font-size: 21px; font-weight: 700; }
-    .agency-banner p { margin: 0; font-size: 14px; color: #e3ecfa; }
-    .upstream-chip {
-      background: var(--peach);
-      color: #3b1700;
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 6px 14px;
-      border-radius: 999px;
-    }
-
-    /* Tables (PDF Style: #1F3864 header, #BFBFBF grid, #F8CBAD active cells) */
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-    }
-    .doc-table {
-      width: 100%;
-      min-width: 1120px;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-    .doc-table th {
-      background: var(--navy);
-      color: #ffffff;
-      font-weight: 700;
-      padding: 10px 8px;
-      border: 1px solid #385382;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .doc-table th.col-month {
-      width: 54px;
-      min-width: 54px;
-    }
-    .doc-table th.left, .doc-table td.left { text-align: left; padding: 10px 14px; }
-    .doc-table td {
-      border: 1px solid var(--border);
-      padding: 9px 7px;
-      vertical-align: middle;
-      text-align: center;
-      color: var(--ink);
-    }
-    .doc-table tbody tr:nth-child(even) td:not(.cell-active):not(.cell-year-round):not(.cell-adhoc-extra) { background: #fcfcfd; }
-    .cell-active {
-      background: var(--peach) !important;
-      color: #3d1802 !important;
-      font-weight: 700;
-      font-size: 12.5px;
-      white-space: nowrap;
-    }
-    .cell-year-round {
-      background: var(--blue-soft) !important;
-      color: var(--navy) !important;
-      font-weight: 600;
-      font-size: 12.5px;
-      white-space: nowrap;
-    }
-    .cell-adhoc-extra {
-      background: #fff8e6 !important;
-      color: #8d4b00 !important;
-      font-weight: 600;
-      font-size: 12px;
-      white-space: nowrap;
-      border-style: dashed !important;
-    }
-    .doc-table th.col-now {
-      background: #833C0C !important;
-      border-color: #6b3008 !important;
-      box-shadow: inset 0 -3px 0 var(--peach);
-    }
-    .urgent-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .urgent-hot { background: var(--peach); color: #3d1802; border: 1px solid #ebaf85; }
-    .urgent-soon { background: var(--blue-soft); color: var(--navy); border: 1px solid #bfd3f8; }
-    .urgent-open { background: var(--green-bg); color: var(--green-ink); border: 1px solid var(--green-border); }
-    .legend-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px 22px;
-      margin-bottom: 14px;
-      padding: 10px 16px;
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-left: 4px solid var(--navy);
-      border-radius: var(--radius-sm);
-      font-size: 13.5px;
-      color: var(--ink-sec);
-    }
-    .legend-title {
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
-    }
-    .status-dot {
-      display: inline-block;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      vertical-align: middle;
-      flex-shrink: 0;
-    }
-    .dot-green {
-      background: #22a047;
-      box-shadow: 0 0 0 3px #e3f6e8;
-      border: 1px solid #187a35;
-    }
-    .dot-amber {
-      background: #e69d00;
-      box-shadow: 0 0 0 3px #fff4d6;
-      border: 1px solid #b57b00;
-    }
-    .dot-red {
-      background: #d93838;
-      box-shadow: 0 0 0 3px #fde7e7;
-      border: 1px solid #a82424;
-    }
-
-    /* Axis Switch */
-    .axis-toggle {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px;
-      background: var(--surface-alt);
-    }
-    .axis-btn {
-      font-size: 13px;
-      font-weight: 600;
-      padding: 5px 14px;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: var(--ink-sec);
-      cursor: pointer;
-    }
-    .axis-btn.active { background: var(--navy); color: #ffffff; }
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-      padding: 12px 14px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-    }
-    .filter-select {
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .agency-group-row td {
-      background: #e9eef7 !important;
-      color: var(--navy) !important;
-      font-weight: 700;
-      text-align: left !important;
-      padding: 8px 14px !important;
-      font-size: 14.5px;
-    }
-
-    /* Lists & Quick Jump */
-    .info-list { margin: 0; padding-left: 22px; }
-    .info-list li { margin-bottom: 8px; color: var(--ink-sec); }
-    .info-list li strong { color: var(--ink); }
-
-    .jump-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-      padding: 12px 14px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-    }
-    .jump-link {
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--navy);
-      cursor: pointer;
-    }
-    .jump-link:hover { border-color: var(--blue); color: var(--blue); }
-
-    /* Sub-grant Detail Card */
-    .grant-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 24px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .grant-card-head {
-      background: #f3f6fb;
-      border-bottom: 1px solid var(--border);
-      padding: 16px 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .grant-card-head h3 { margin: 0; font-size: 18px; font-weight: 700; color: var(--navy); }
-    .readiness-badge {
-      font-size: 13px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-    }
-    .ready-green { background: var(--green-bg); color: var(--green-ink); border-color: var(--green-border); }
-    .ready-amber { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-border); }
-    .ready-red { background: var(--red-bg); color: var(--red-ink); border-color: var(--red-border); }
-
-    .grant-card-body { padding: 22px; }
-    .sub-head {
-      margin: 20px 0 10px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--navy);
-      border-left: 4px solid var(--peach);
-      padding-left: 10px;
-    }
-    .sub-head:first-child { margin-top: 0; }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 10px 18px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      padding: 14px 18px;
-    }
-    .summary-item { font-size: 14px; }
-    .summary-item strong { color: var(--navy); display: block; margin-bottom: 2px; }
-
-    .limitation-box {
-      background: var(--peach-soft);
-      border: 1px solid var(--peach);
-      border-radius: var(--radius-sm);
-      padding: 14px 18px;
-      margin-top: 8px;
-    }
-    .limitation-box ul { margin: 6px 0 0; padding-left: 20px; }
-    .limitation-box li { margin-bottom: 6px; }
-
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 16px;
-      margin-top: 18px;
-    }
-    .guide-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border-light);
-      border-top: 3px solid var(--navy);
-      border-radius: var(--radius-sm);
-      padding: 16px 18px;
-    }
-    .guide-box h4 {
-      margin: 0 0 10px;
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .guide-box ol, .guide-box ul {
-      margin: 0;
-      padding-left: 20px;
-      font-size: 14px;
-      color: var(--ink-sec);
-    }
-    .guide-box li { margin-bottom: 6px; }
-
-    .ref-list { margin: 6px 0 0; padding-left: 20px; font-size: 14px; }
-    .ref-list li { margin-bottom: 5px; }
-
-    .pending-box {
-      text-align: center;
-      padding: 40px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--muted);
-    }
-
-    @media (max-width: 768px) {
-      .container { padding: 14px; }
-      .card, .grant-card-body { padding: 16px; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -817,7 +77,7 @@
   <main class="container">
 
     <!-- =========================================================
-         VIEW 1: แผนผังโครงสร้างโดยรวมทั้งหมด (ต้นน้ำ -> กลางน้ำ -> ปลายน้ำ ล้วนๆ)
+         VIEW 1: แผนผังโครงสร้างโดยรวมทั้งหมด (ต้นน้ำ -> กลางน้ำ -> ปลายน้ำ)
          ========================================================= -->
     <section id="viewMap" class="view-panel active">
       <div class="card">
@@ -894,7 +154,7 @@
                   <span class="node-title">NIA (สำนักงานนวัตกรรมแห่งชาติ)</span>
                   <span class="node-tag tag-internal">ดูข้อมูลทุนย่อยในระบบ →</span>
                 </div>
-                <p class="node-desc">ทุน Matching Grant (Open / Regional / Thematic ARI Tech / Market Expansion / MIND / Standard Testing / Social) สินเชื่อดอกเบี้ยต่ำ ร่วมลงทุน และย่านนวัตกรรม</p>
+                <p class="node-desc">ทุน Matching Grant (Open / Regional / Thematic ARI Tech / Market Expansion / MIND / Standard Testing / Social) สินเชื่อดอกเบี้ยต่ำ ร่วมลงทุน และขยายตลาดสากล (ฮ่องกง &amp; อาเซียน)</p>
               </div>
               <div class="node-origin">ต้นน้ำ: กองทุนส่งเสริม ววน. (สกสว.) / กระทรวง อว.</div>
             </button>
@@ -905,7 +165,7 @@
                   <span class="node-title">depa (สำนักงานส่งเสริมเศรษฐกิจดิจิทัล)</span>
                   <span class="node-tag tag-internal">ดูข้อมูลทุนย่อยในระบบ →</span>
                 </div>
-                <p class="node-desc">ครบ 8 มาตรการ depa-Fund และคูปองดิจิทัล 4 ประเภท (Startup S1–S3, RD&amp;I, Transformation/OTOD, Manpower, คูปอง IP, คูปองมาตรฐาน ISO/dSURE และขยายตลาดต่างประเทศ)</p>
+                <p class="node-desc">ครบ 8 มาตรการ depa-Fund และคูปองดิจิทัล 4 ประเภท (Startup S1–S3 &amp; ดิจิทัลคอนเทนต์, RD&amp;I, Transformation SME/OTOD &amp; Cloud ท้องถิ่น, Manpower, คูปอง IP, มาตรฐาน ISO/dSURE และขยายตลาดต่างประเทศ)</p>
               </div>
               <div class="node-origin">ต้นน้ำ: กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม (DE)</div>
             </button>
@@ -971,7 +231,7 @@
                   <span class="node-title">มาตรฐาน depa dSURE &amp; บัญชีบริการดิจิทัล</span>
                   <span class="node-tag tag-external">เว็บไซต์ทางการ ↗</span>
                 </div>
-                <p class="node-desc">รับรองมาตรฐานความปลอดภัยซอฟต์แวร์ไทยเพื่อขึ้นบัญชีบริการดิจิทัล ช่วยให้ลูกค้า SMEs หักค่าใช้จ่ายซื้อ/เช่าใช้ซอฟต์แวร์ทางภาษีได้ 200% (เพดาน 300,000 บาท ถึง 31 ธ.ค. 2570)</p>
+                <p class="node-desc">รับรองมาตรฐานความปลอดภัยซอฟต์แวร์ไทยเพื่อขึ้นบัญชีบริการดิจิทัล ช่วยให้ลูกค้า SMEs หักค่าใช้จ่ายทางภาษีได้ 200% และต่อยอดรับทุน Cloud ท้องถิ่น (เพดานภาษี 300,000 บาท ถึง 31 ธ.ค. 2570)</p>
               </div>
               <div class="node-origin">หน่วยงานกำกับ: depa &amp; กรมสรรพากร</div>
             </a>
@@ -1025,97 +285,134 @@
     </section>
 
     <!-- =========================================================
-         VIEW 1.5: TIMELINE เปิดรับสมัครรวมทุกหน่วยงาน
+         VIEW 2: TIMELINE เปิดรับสมัครรวมทุกหน่วยงาน
          ========================================================= -->
     <section id="viewMasterTimeline" class="view-panel">
-      <!-- ACTIVE DECISION WINDOW (ธ.ค. 2569 – ม.ค. 2570) -->
+      <!-- ACTIVE DECISION WINDOW (ปลาย ธ.ค. 2569 – ก.พ. 2570) -->
       <div class="card" style="border-top: 4px solid var(--brown);">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
           <div>
-            <h2 class="section-heading">Timeline ช่วงปัจจุบันที่กำลังเปิดรับและยังมีเวลาตัดสินใจ (ธ.ค. 2569 – ม.ค. 2570)</h2>
+            <h2 class="section-heading">Timeline ช่วงปัจจุบันที่กำลังเปิดรับและต้องตัดสินใจ (ปลาย ธ.ค. 2569 – ก.พ. 2570)</h2>
             <p class="section-sub" style="margin-bottom:0;">
-              สรุปรายการทุนและงานเปิดตัวกรอบทุนที่ยังทันตัดสินใจดำเนินการในช่วงปัจจุบัน คลิกชื่อรายการเพื่อเปิดอ่านเกณฑ์และเอกสารที่ต้องเตรียมได้ทันที
+              คัดเฉพาะรายการทุนและกิจกรรมที่มีเส้นตายรับสมัครตั้งแต่ปัจจุบัน (23 ธ.ค. 2569) ถึงเดือนกุมภาพันธ์ 2570 เรียงตามความเร่งด่วน คลิกชื่อรายการเพื่อเปิดดูเกณฑ์เชิงลึกได้ทันที
             </p>
           </div>
-          <span class="upstream-chip">โฟกัสช่วงปัจจุบัน: ธ.ค. 2569 – ม.ค. 2570</span>
+          <span class="upstream-chip">โฟกัสระยะใกล้: 23 ธ.ค. 2569 – ก.พ. 2570</span>
         </div>
 
         <div class="table-scroll">
-          <table class="doc-table" style="min-width:940px;">
+          <table class="doc-table" style="min-width:960px;">
             <thead>
               <tr>
-                <th style="width:13%; min-width:125px;">สถานะเร่งด่วน</th>
-                <th class="left" style="width:31%; min-width:260px;">โครงการทุน / กิจกรรม (คลิกเพื่อดูรายละเอียด)</th>
-                <th style="width:9%; min-width:74px;">ความพร้อม</th>
-                <th class="left" style="width:22%; min-width:200px;">กำหนดเวลาเปิด–ปิดรับสมัครจริง</th>
-                <th class="left" style="width:25%; min-width:220px;">สาระสำคัญเพื่อใช้ตัดสินใจ</th>
+                <th style="width:14%; min-width:135px;">เส้นตายระยะใกล้</th>
+                <th class="left" style="width:30%; min-width:260px;">โครงการทุน / กิจกรรม (คลิกเพื่อดูรายละเอียด)</th>
+                <th style="width:8%; min-width:70px;">ความพร้อม</th>
+                <th class="left" style="width:22%; min-width:205px;">กรอบเวลาดำเนินการ (ธ.ค. 69 – ก.พ. 70)</th>
+                <th class="left" style="width:26%; min-width:230px;">สาระสำคัญเพื่อใช้ตัดสินใจ</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><span class="urgent-tag urgent-hot">ปิดรับ 18 ธ.ค. 69</span></td>
+                <td><span class="urgent-tag urgent-hot">27 ธ.ค. 69 / 15 ม.ค. 70</span></td>
                 <td class="left">
-                  <button type="button" onclick="openGrantFromMaster('depa', 'DEPA-09')" style="font-weight:700; color:var(--navy); background:none; border:none; padding:0; text-align:left; cursor:pointer; font-size:14px; line-height:1.45;">
-                    [depa] 9. คูปองขยายตลาดต่างประเทศ (งาน InnoEX 2027 ฮ่องกง)
+                  <button type="button" class="table-jump-btn" onclick="openGrantFromMaster('NIA', 'NIA-08')">
+                    [NIA] 8. Scale Up to Global 2027 (สายฮ่องกง &amp; สายอาเซียน 6 ประเทศ)
                   </button>
                 </td>
-                <td><span class="status-dot dot-amber" title="บริษัทจำกัดเดิมยื่นได้ทันทีเมื่อมีแผนจับคู่ธุรกิจต่างประเทศ"></span></td>
-                <td class="left"><strong>4 – 18 ธ.ค. 2569</strong><br><span style="font-size:12.5px; color:var(--muted);">พิจารณา ม.ค. 70 | ประกาศผล ก.พ. 70 | เดินทาง 13–16 เม.ย. 70</span></td>
-                <td class="left" style="font-size:13px; color:var(--ink-sec);">เงินให้เปล่าเบิกย้อนหลัง ≤70% สูงสุด <strong>50,000 บาท/ราย</strong> (โควตา <strong>12 ราย</strong> ปิดรับทันทีเมื่อครบ) สมัครทาง LINE @depathailand</td>
+                <td><span class="status-dot dot-red" title="ต้องมีผลิตภัณฑ์ AI / Deep Tech พร้อมขายและมีฐานลูกค้า/รายได้จริงแล้ว"></span></td>
+                <td class="left"><strong>ฮ่องกง ปิดรับ 27 ธ.ค. 69</strong><br><strong>อาเซียน ปิดรับ 15 ม.ค. 70</strong><br><span style="font-size:12.5px; color:var(--muted);">คัดเลือกและ Pitching ม.ค. – ก.พ. 70</span></td>
+                <td class="left" style="font-size:13px; color:var(--ink-sec);">สำหรับสตาร์ตอัปที่มีรายได้แล้ว — ฮ่องกงฟรีบูธ InnoEX | อาเซียน (<em>Gateway to ASEAN</em>) ฟรีที่พัก <strong>2 คืน</strong> + Roundtable จับคู่ธุรกิจ</td>
               </tr>
               <tr>
-                <td><span class="urgent-tag urgent-hot">ปิดรอบแรก 15 ธ.ค. 69</span></td>
+                <td><span class="urgent-tag urgent-hot">งานเปิดโจทย์ 7 ม.ค. 70</span></td>
                 <td class="left">
-                  <button type="button" onclick="openGrantFromMaster('NIA', 'NIA-03')" style="font-weight:700; color:var(--navy); background:none; border:none; padding:0; text-align:left; cursor:pointer; font-size:14px; line-height:1.45;">
-                    [NIA] 3. ทุนโครงการนวัตกรรมแบบมุ่งเป้า (Mandatory — ARI Tech)
-                  </button>
-                </td>
-                <td><span class="status-dot dot-green" title="ยื่นได้ในนามบริษัทเดิมปี 2563 สำหรับรายการที่มี Prototype"></span></td>
-                <td class="left"><strong>16 ต.ค. – 15 ธ.ค. 2569 (รอบ 1)</strong><br><span style="font-size:12.5px; color:var(--muted);">รอบที่ 2 เปิดต่อเนื่องช่วง ม.ค. – มี.ค. 2570</span></td>
-                <td class="left" style="font-size:13px; color:var(--ink-sec);">อุดหนุน ≤75% สูงสุด <strong>5,000,000 บาท</strong> (หากเตรียม Testbed ไม่ทันวันที่ 15 ธ.ค. สามารถเตรียมยื่นรอบ 2 ต้นปี 70 ต่อได้ทันที)</td>
-              </tr>
-              <tr>
-                <td><span class="urgent-tag urgent-soon">ปิดรับ 15 ม.ค. 70</span></td>
-                <td class="left">
-                  <button type="button" onclick="openGrantFromMaster('depa', 'DEPA-05')" style="font-weight:700; color:var(--navy); background:none; border:none; padding:0; text-align:left; cursor:pointer; font-size:14px; line-height:1.45;">
-                    [depa] 5. คูปองจดทรัพย์สินทางปัญญาดิจิทัล (IP Voucher)
-                  </button>
-                </td>
-                <td><span class="status-dot dot-green" title="ยื่นได้ในนามบริษัทเดิมปี 2563"></span></td>
-                <td class="left"><strong>19 พ.ย. 2569 – 15 ม.ค. 2570</strong><br><span style="font-size:12.5px; color:var(--muted);">รอบที่ 1 ประจำปีงบประมาณ 2570</span></td>
-                <td class="left" style="font-size:13px; color:var(--ink-sec);">อุดหนุน 100% สูงสุด <strong>100,000 บาท</strong> สำหรับยื่นจดสิทธิบัตร/อนุสิทธิบัตรด้านดิจิทัล ไม่จำกัดอายุบริษัทเดิม</td>
-              </tr>
-              <tr>
-                <td><span class="urgent-tag urgent-soon">ปิดรอบแรก 15 ม.ค. 70</span></td>
-                <td class="left">
-                  <button type="button" onclick="openGrantFromMaster('depa', 'DEPA-10')" style="font-weight:700; color:var(--navy); background:none; border:none; padding:0; text-align:left; cursor:pointer; font-size:14px; line-height:1.45;">
-                    [depa] 10. Digital Startup ประเภทดิจิทัลคอนเทนต์ (Game / Animation / Character)
-                  </button>
-                </td>
-                <td><span class="status-dot dot-amber" title="จำกัดสาขา Game / Animation / Character และต้องยื่นในนามบุคคลธรรมดาหรือบริษัทเปิดใหม่ ≤3 ปี"></span></td>
-                <td class="left"><strong>15 ธ.ค. 2569 – 15 ม.ค. 2570 (รอบ 1)</strong><br><span style="font-size:12.5px; color:var(--muted);">รอบ 2: 16 ม.ค.–15 ก.พ. 70 | รอบ 3: 16 ก.พ.–30 เม.ย. 70</span></td>
-                <td class="left" style="font-size:13px; color:var(--ink-sec);">S2 สูงสุด <strong>1,000,000 บาท</strong> (7 โครงการ) | S3 สูงสุด <strong>5,000,000 บาท</strong> (5 โครงการ) สมัครทาง LINE @depathailand</td>
-              </tr>
-              <tr>
-                <td><span class="urgent-tag urgent-soon">งานเปิดโจทย์ 7 ม.ค. 70</span></td>
-                <td class="left">
-                  <button type="button" onclick="openAdhocGrantFromMaster('DTAM', 'DTAM-01')" style="font-weight:700; color:var(--navy); background:none; border:none; padding:0; text-align:left; cursor:pointer; font-size:14px; line-height:1.45;">
+                  <button type="button" class="table-jump-btn" onclick="openAdhocGrantFromMaster('DTAM', 'DTAM-01')">
                     [DTAM] งาน FUND DTAM OPEN HOUSE 2027–2028 (ทุนวิจัยแพทย์แผนไทย)
                   </button>
                 </td>
                 <td><span class="status-dot dot-amber" title="แนะนำส่งทีมเข้างานจับคู่ Research to Business และเช็กสิทธิ์บริษัทจำกัด"></span></td>
-                <td class="left"><strong>ลงทะเบียนใน ธ.ค. 69 (วันงาน 7 ม.ค. 70)</strong><br><span style="font-size:12.5px; color:var(--muted);">คาดการณ์เปิดรับข้อเสนอวิจัย ม.ค. – มี.ค. 2570</span></td>
-                <td class="left" style="font-size:13px; color:var(--ink-sec);">เข้าฟังกรอบทุนใหม่ DTAM Next (AI/Digital) ปรึกษาคลินิกทุน และจับคู่นักวิจัยมหาวิทยาลัย ณ รร.มิราเคิล แกรนด์</td>
+                <td class="left"><strong>ลงทะเบียนด่วนก่อนวันงาน 7 ม.ค. 70</strong><br><span style="font-size:12.5px; color:var(--muted);">เปิดรับข้อเสนอวิจัยต่อเนื่อง ม.ค. – ก.พ. 70</span></td>
+                <td class="left" style="font-size:13px; color:var(--ink-sec);">เข้าฟังกรอบโจทย์ DTAM Next (AI/Digital) ปรึกษาคลินิกทุน และจับคู่อาจารย์มหาวิทยาลัย ณ รร.มิราเคิล แกรนด์</td>
               </tr>
               <tr>
-                <td><span class="urgent-tag urgent-open">ยื่นได้ทันทีตลอดปี</span></td>
+                <td><span class="urgent-tag urgent-hot">ปิดรับ 8 ม.ค. 70</span></td>
                 <td class="left">
-                  <button type="button" onclick="openGrantFromMaster('TSP', 'TSP-01')" style="font-weight:700; color:var(--navy); background:none; border:none; padding:0; text-align:left; cursor:pointer; font-size:14px; line-height:1.45;">
+                  <button type="button" class="table-jump-btn" onclick="openAdhocGrantFromMaster('SCSE', 'SCSE-01')">
+                    [TDPK x TCA] 1. Smart Startups Program (งาน SCSE 2027 ไทเป)
+                  </button>
+                </td>
+                <td><span class="status-dot dot-amber" title="ยื่นในนามบริษัทเดิมได้สำหรับรายการที่มี Prototype ด้าน AI/IoT/Smart City พร้อมเดโม แต่ต้องออกค่าตั๋วบินเอง"></span></td>
+                <td class="left"><strong>วันนี้ – 8 ม.ค. 2570</strong><br><span style="font-size:12.5px; color:var(--muted);">คัดเลือกและยืนยันสิทธิ์ ม.ค. – ก.พ. 70</span></td>
+                <td class="left" style="font-size:13px; color:var(--ink-sec);">ฟรีบูธแสดงผลงาน + ที่พักไทเป <strong>5 คืน</strong> + Pitching &amp; 1-on-1 Matchmaking (ค่าธรรมเนียม USD 20 / บริษัทรับผิดชอบตั๋วบินเอง)</td>
+              </tr>
+              <tr>
+                <td><span class="urgent-tag urgent-soon">ปิดรับ 15 ม.ค. 70</span></td>
+                <td class="left">
+                  <button type="button" class="table-jump-btn" onclick="openGrantFromMaster('depa', 'DEPA-05')">
+                    [depa] 5. คูปองจดทรัพย์สินทางปัญญาดิจิทัล (IP Voucher)
+                  </button>
+                </td>
+                <td><span class="status-dot dot-green" title="ยื่นได้ในนามบริษัทเดิมปี 2563 ทันที"></span></td>
+                <td class="left"><strong>วันนี้ – 15 ม.ค. 2570</strong><br><span style="font-size:12.5px; color:var(--muted);">พิจารณาและทยอยแจ้งผล ม.ค. – ก.พ. 70</span></td>
+                <td class="left" style="font-size:13px; color:var(--ink-sec);">อุดหนุนให้เปล่า 100% สูงสุด <strong>100,000 บาท</strong> สำหรับยื่นจดสิทธิบัตร/อนุสิทธิบัตรด้านดิจิทัล ไม่จำกัดอายุบริษัทเดิม</td>
+              </tr>
+              <tr>
+                <td><span class="urgent-tag urgent-soon">15 ม.ค. / 15 ก.พ. 70</span></td>
+                <td class="left">
+                  <button type="button" class="table-jump-btn" onclick="openGrantFromMaster('depa', 'DEPA-10')">
+                    [depa] 10. Digital Startup ดิจิทัลคอนเทนต์ (Game / Animation / Character)
+                  </button>
+                </td>
+                <td><span class="status-dot dot-amber" title="จำกัดสาขา Game / Animation / Character และต้องยื่นในนามบุคคลธรรมดาหรือบริษัทเปิดใหม่ ≤3 ปี"></span></td>
+                <td class="left"><strong>รอบ 1: วันนี้ – 15 ม.ค. 2570</strong><br><strong>รอบ 2: 16 ม.ค. – 15 ก.พ. 2570</strong></td>
+                <td class="left" style="font-size:13px; color:var(--ink-sec);">S2 สูงสุด <strong>1,000,000 บาท</strong> (7 โครงการ) | S3 สูงสุด <strong>5,000,000 บาท</strong> (5 โครงการ) สมัครทาง LINE @depathailand</td>
+              </tr>
+              <tr>
+                <td><span class="urgent-tag urgent-soon">ปิดรับ 29 ม.ค. 70</span></td>
+                <td class="left">
+                  <button type="button" class="table-jump-btn" onclick="openAdhocGrantFromMaster('SCSE', 'SCSE-02')">
+                    [TDPK x TCA] 2. Business VIP Delegation (คณะผู้บริหาร SCSE 2027 ไทเป)
+                  </button>
+                </td>
+                <td><span class="status-dot dot-amber" title="ผู้บริหารสมัครได้ทันที แต่มีภารกิจบังคับหน้างานและสิทธิ์ค่าตั๋วบินเฉพาะหัวหน้าคณะ"></span></td>
+                <td class="left"><strong>วันนี้ – 29 ม.ค. 2570</strong><br><span style="font-size:12.5px; color:var(--muted);">ยืนยันสิทธิ์และนัดจับคู่ธุรกิจ ก.พ. 70</span></td>
+                <td class="left" style="font-size:13px; color:var(--ink-sec);">คณะผู้บริหารเจรจาธุรกิจ 70+ ประเทศ ที่พักฟรี <strong>3 คืน</strong> (~TWD 3,000/คืน) + อุดหนุนตั๋วบิน USD 200–600 เฉพาะหัวหน้าคณะ</td>
+              </tr>
+              <tr>
+                <td><span class="urgent-tag urgent-open">เปิดรอบ 2 ม.ค. – ก.พ. 70</span></td>
+                <td class="left">
+                  <button type="button" class="table-jump-btn" onclick="openGrantFromMaster('NIA', 'NIA-01')">
+                    [NIA] 1. Open Innovation
+                  </button>
+                  &nbsp;&amp;&nbsp;
+                  <button type="button" class="table-jump-btn" onclick="openGrantFromMaster('NIA', 'NIA-03')">
+                    3. Mandatory (ARI Tech)
+                  </button>
+                </td>
+                <td><span class="status-dot dot-green" title="ยื่นได้ในนามบริษัทเดิมปี 2563 สำหรับรายการที่มี Prototype แล้ว"></span></td>
+                <td class="left"><strong>ช่วงเปิดรับรอบ 2: ม.ค. – ก.พ. 2570</strong><br><span style="font-size:12.5px; color:var(--muted);">ต่อเนื่องหลังรอบแรกปิดไปเมื่อ ต.ค./ธ.ค. 69</span></td>
+                <td class="left" style="font-size:13px; color:var(--ink-sec);">อุดหนุน ≤75% ไม่ติดอายุบริษัทเดิม — Open สูงสุด <strong>1.5 ล้านบาท</strong> | Mandatory ARI Tech สูงสุด <strong>5 ล้านบาท</strong></td>
+              </tr>
+              <tr>
+                <td><span class="urgent-tag urgent-soon">ตัดรอบ ม.ค. &amp; ก.พ. 70</span></td>
+                <td class="left">
+                  <button type="button" class="table-jump-btn" onclick="openGrantFromMaster('depa', 'DEPA-11')">
+                    [depa] 11. ยกระดับคลาวด์เพื่อเมืองอัจฉริยะท้องถิ่น (Cloud Transformation T2)
+                  </button>
+                </td>
+                <td><span class="status-dot dot-red" title="บังคับต้องมีผลิตภัณฑ์ SaaS บน Cloud ที่ผ่าน dSURE และขึ้นทะเบียน Thailand Digital Catalog แล้ว"></span></td>
+                <td class="left"><strong>เปิดรับแล้ว (ตัดรอบรายเดือน ม.ค. / ก.พ. 70)</strong><br><span style="font-size:12.5px; color:var(--muted);">มาก่อนได้ก่อนจากโควตารวม 230 โครงการ</span></td>
+                <td class="left" style="font-size:13px; color:var(--ink-sec);">บริษัทยื่นรับอุดหนุนตรง <strong>60% สูงสุด 200,000 บาท/แห่ง</strong> ติดตั้ง SaaS ให้ อปท. (ต้องขึ้น Thailand Digital Catalog ก่อน)</td>
+              </tr>
+              <tr>
+                <td><span class="urgent-tag urgent-open">ยื่นได้ทันที (ม.ค. – ก.พ. 70)</span></td>
+                <td class="left">
+                  <button type="button" class="table-jump-btn" onclick="openGrantFromMaster('TSP', 'TSP-01')">
                     [TSP] 1. โปรแกรมพัฒนาเทคโนโลยีและนวัตกรรม (iTAP — สวทช.)
                   </button>
                 </td>
                 <td><span class="status-dot dot-green" title="ยื่นได้ในนามบริษัทเดิมทั้งกลุ่ม PoC และ Prototype"></span></td>
-                <td class="left"><strong>เปิดรับต่อเนื่องตลอดทั้งปี</strong><br><span style="font-size:12.5px; color:var(--muted);">ติดต่อที่ปรึกษา ITA เพื่อเริ่มทำข้อเสนอใน ธ.ค. 69 ได้ทันที</span></td>
+                <td class="left"><strong>เปิดรับต่อเนื่องทุกเดือน</strong><br><span style="font-size:12.5px; color:var(--muted);">นัดที่ปรึกษา ITA เริ่มทำข้อเสนอ ม.ค.–ก.พ. 70 ได้เลย</span></td>
                 <td class="left" style="font-size:13px; color:var(--ink-sec);">อุดหนุน ≤50% สูงสุด <strong>400,000 บาท</strong> (สูงสุด 2 โครงการ/ปี) เหมาะใช้อัปเกรด PoC เป็น Prototype ในนามบริษัทเดิม</td>
               </tr>
             </tbody>
@@ -1164,14 +461,14 @@
     </section>
 
     <!-- =========================================================
-         VIEW 2: โครงการทุนต่างๆ แยกตามหน่วยงาน (3 ส่วนมาตรฐาน)
+         VIEW 3: โครงการทุนต่างๆ แยกตามหน่วยงาน (3 ส่วนมาตรฐาน)
          ========================================================= -->
     <section id="viewGrants" class="view-panel">
       <div id="agencyContentContainer"></div>
     </section>
 
     <!-- =========================================================
-         VIEW 3: ทุนเฉพาะกิจ / นอกกลุ่มหลัก (แกะรอยสถิติย้อนหลัง + รายละเอียดครบทุกส่วน)
+         VIEW 4: ทุนเฉพาะกิจ / นอกกลุ่มหลัก (แกะรอยสถิติย้อนหลัง + รายละเอียดครบทุกส่วน)
          ========================================================= -->
     <section id="viewAdhoc" class="view-panel">
       <div id="adhocContentContainer"></div>
@@ -1187,7 +484,7 @@
         <button type="button" class="btn-outline" onclick="closeSheetModal()">ปิดหน้าต่าง</button>
       </div>
       <p style="margin:0 0 12px; font-size:14px; color:var(--ink-sec);">
-        หน้าเว็บนี้เชื่อมข้อมูลทั้ง 4 หน่วยงานหลัก (<strong>NIA, depa, TED Fund, TSP</strong>) และทุนเฉพาะกิจจากชุดไฟล์ข้อมูลแยกหมวด (<code>data-*.js</code>) เรียบร้อยแล้ว สามารถนำไปอัปโหลดขึ้น GitHub Pages ในโฟลเดอร์เดียวกันเพื่อเปิดใช้งานได้ทันที และหากในอนาคตต้องการเพิ่มทุนหรือหน่วยงานใหม่ผ่านไฟล์ Google Sheets (<strong>Grant Hub</strong> รหัสชีต <code>17cpFkOi2Z0iXL7_FT5WWlQgMqb3LujzuLjDE2_jvpCs</code>) ให้วางลิงก์ Read-Only Apps Script Web App URL ด้านล่างเพื่อดึงข้อมูลเพิ่มได้โดยไม่ต้องแก้โค้ด
+        หน้าเว็บนี้ดึงข้อมูลทั้ง 4 หน่วยงานหลัก (<strong>NIA, depa, TED Fund, TSP</strong>) และหมวดทุนเฉพาะกิจจากไฟล์โมดูลข้อมูล (<code>data-*.js</code>) เรียบร้อยแล้ว สามารถนำไปอัปโหลดขึ้น GitHub Pages เพื่อเปิดใช้งานได้ทันที และหากในอนาคตต้องการเพิ่มทุนหรือหน่วยงานใหม่ผ่านไฟล์ Google Sheets (<strong>Grant Hub</strong> รหัสชีต <code>17cpFkOi2Z0iXL7_FT5WWlQgMqb3LujzuLjDE2_jvpCs</code>) ให้วางลิงก์ Read-Only Apps Script Web App URL ด้านล่างเพื่อดึงข้อมูลเพิ่มได้โดยไม่ต้องแก้โค้ด
       </p>
 
       <div style="margin-bottom:14px;">
@@ -1217,967 +514,16 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-       1) SHARED TEMPLATES & GLOBAL DATA REGISTRIES
-       ========================================================================= -->
+  <!-- Initialize Global Data Stores before loading modular agency scripts -->
   <script>
-    window.M12_TEMPLATES = {
-      nia_regional: [
-        { step: '1. กิจกรรมประชาสัมพันธ์ทุน (เอกสาร: การเปิดรับข้อเสนอโครงการ)', months: [1] },
-        { step: '2. ลงทะเบียนและยื่นข้อเสนอโครงการผ่านระบบออนไลน์ NIA MIS', months: [1, 2] },
-        { step: '3. นำเสนอข้อเสนอโครงการเชิงหลักการ (Conceptual Proposal & PPT)', months: [2] },
-        { step: '4. ประกาศผลรายชื่อผู้ผ่านเข้ารอบแรก', months: [2] },
-        { step: '5. พัฒนาข้อเสนอโครงการฉบับสมบูรณ์ (Full Proposal ตามแบบฟอร์ม)', months: [2, 3] },
-        { step: '6. นำเสนอโครงการต่อคณะทำงาน (Peer Committee: Full Proposal & PPT)', months: [3] },
-        { step: '7. นำเสนอโครงการต่อคณะอนุกรรมการกลั่นกรอง (Sub-Committee)', months: [3, 4] },
-        { step: '8. ลงนามสัญญากับ สนช. และเริ่มดำเนินโครงการตามแผน', months: [4, 5, 6, 7, 8, 9, 10, 11, 12] }
-      ],
-      nia_thematic: [
-        { step: '1. กิจกรรมประชาสัมพันธ์ทุน (เอกสาร: การเปิดรับข้อเสนอโครงการมุ่งเป้า)', months: [1, 2, 3] },
-        { step: '2. ลงทะเบียนและยื่นข้อเสนอโครงการผ่านระบบออนไลน์ NIA MIS', months: [1, 2, 3] },
-        { step: '3. นำเสนอข้อเสนอโครงการเชิงหลักการ (Conceptual Proposal & PPT)', months: [2, 3, 4] },
-        { step: '4. ประกาศผลรายชื่อผู้ผ่านเข้ารอบแรก', months: [3, 4] },
-        { step: '5. พัฒนาข้อเสนอโครงการฉบับสมบูรณ์ (Full Proposal ตามแบบฟอร์ม)', months: [4, 5] },
-        { step: '6. นำเสนอโครงการต่อคณะทำงาน (Peer Committee: Full Proposal & PPT)', months: [4, 5] },
-        { step: '7. นำเสนอโครงการต่อคณะอนุกรรมการกลั่นกรอง (Sub-Committee)', months: [4, 5, 6] },
-        { step: '8. ลงนามสัญญากับ สนช. และเริ่มดำเนินโครงการตามแผน', months: [6, 7, 8, 9, 10, 11, 12] }
-      ],
-      nia_mandatory_std: [
-        { step: '1. กิจกรรมประชาสัมพันธ์ทุนและเปิดรับสมัครตามรอบปีงบประมาณ', months: [1, 2] },
-        { step: '2. ลงทะเบียนและยื่นข้อเสนอโครงการผ่านระบบออนไลน์ NIA MIS', months: [1, 2] },
-        { step: '3. นำเสนอข้อเสนอโครงการเชิงหลักการ (Conceptual Proposal & PPT)', months: [2, 3] },
-        { step: '4. ประกาศผลรายชื่อผู้ผ่านเข้ารอบแรก', months: [3] },
-        { step: '5. พัฒนาข้อเสนอโครงการฉบับสมบูรณ์ (Full Proposal และแผนดำเนินงาน)', months: [3, 4] },
-        { step: '6. นำเสนอโครงการต่อคณะทำงาน (Peer Committee)', months: [4] },
-        { step: '7. นำเสนอโครงการต่อคณะอนุกรรมการกลั่นกรอง (Sub-Committee)', months: [4, 5] },
-        { step: '8. ลงนามสัญญากับ สนช. และดำเนินงานตามเป้าหมายโครงการ', months: [5, 6, 7, 8, 9, 10, 11, 12] }
-      ],
-      depa_startup: [
-        { step: '1. ประกาศเปิดรับข้อเสนอโครงการและยื่นใบสมัครผ่านระบบออนไลน์ depa', months: [1, 2] },
-        { step: '2. ตรวจสอบคุณสมบัติเบื้องต้นและคัดกรองเอกสารนิติบุคคล (บอจ.5 / อายุบริษัท)', months: [2] },
-        { step: '3. นำเสนอแผนธุรกิจและต้นแบบ (Pitching ต่อคณะทำงานกลั่นกรอง)', months: [3] },
-        { step: '4. พิจารณาอนุมัติโดยคณะอนุกรรมการและจัดทำสัญญาการรับทุน', months: [4] },
-        { step: '5. พัฒนาผลิตภัณฑ์ดิจิทัล ทดสอบตลาด และส่งรายงานความก้าวหน้างวดกลาง', months: [5, 6, 7, 8, 9] },
-        { step: '6. ตรวจรับผลงานตามตัวชี้วัด (KPI) สรุปผลลัพธ์เชิงพาณิชย์ และปิดโครงการ', months: [10, 11, 12] }
-      ],
-      depa_voucher: [
-        { step: '1. ยื่นคำขอรับการอุดหนุนคูปองมาตรฐานพร้อมใบเสนอราคาหน่วยตรวจรับรอง', months: [1, 2] },
-        { step: '2. พิจารณาตรวจสอบคุณสมบัติและอนุมัติสิทธิ์อุดหนุนตามหลักเกณฑ์ depa', months: [2, 3] },
-        { step: '3. ลงนามข้อตกลงและดำเนินกระบวนการปรับปรุงมาตรฐาน (เช่น ISO/IEC 29110)', months: [3, 4, 5, 6, 7, 8] },
-        { step: '4. เข้ารับการตรวจประเมิน (Audit / ทดสอบความปลอดภัยและฟังก์ชัน dSURE)', months: [8, 9, 10] },
-        { step: '5. ออกใบรับรองมาตรฐานและยื่นเบิกจ่ายเงินอุดหนุนตามจริงหลังเกิดค่าใช้จ่าย', months: [11, 12] }
-      ],
-      ted_standard: [
-        { step: '1. ประกาศเปิดรับข้อเสนอโครงการและลงทะเบียนยื่นใบสมัครผ่านระบบออนไลน์ TED Fund', months: [1, 2] },
-        { step: '2. คัดกรองคุณสมบัติเบื้องต้นและเอกสารนิติบุคคล/เครือข่าย TED Fellow (ถ้ามี)', months: [2] },
-        { step: '3. นำเสนอโครงการต่อคณะทำงานกลั่นกรอง (Pitching & Technical Screening)', months: [3] },
-        { step: '4. ประกาศผลอนุมัติโดยคณะกรรมการบริหารกองทุนและจัดทำสัญญารับทุน', months: [4] },
-        { step: '5. พัฒนาผลิตภัณฑ์/ขยายตลาดตามแผนงาน และส่งรายงานความก้าวหน้างวดกลาง', months: [5, 6, 7, 8, 9] },
-        { step: '6. ตรวจรับผลงานตามตัวชี้วัด (KPI) สรุปรายได้/ผลทดสอบตลาด และปิดโครงการ', months: [10, 11, 12] }
-      ],
-      tsp_itap: [
-        { step: '1. ติดต่อที่ปรึกษาเทคโนโลยี (ITA) ประจำ สวทช. เพื่อวิเคราะห์โจทย์เบื้องต้น (ไม่มีค่าใช้จ่าย)', months: [1] },
-        { step: '2. สรรหาผู้เชี่ยวชาญเทคนิคและจัดทำข้อเสนอโครงการพัฒนาเทคโนโลยีร่วมกัน', months: [1, 2] },
-        { step: '3. พิจารณาอนุมัติข้อเสนอโครงการและลงนามสัญญาการสนับสนุนกับ iTAP', months: [2, 3] },
-        { step: '4. ดำเนินงานวิจัย พัฒนาต้นแบบ (Prototype) และถ่ายทอดเทคโนโลยีร่วมกับผู้เชี่ยวชาญ', months: [3, 4, 5, 6, 7, 8, 9] },
-        { step: '5. ทดสอบประสิทธิภาพต้นแบบ สรุปผลลัพธ์โครงการ และตรวจรับผลงาน', months: [9, 10, 11] },
-        { step: '6. ยื่นเอกสารค่าใช้จ่ายตามจริงเพื่อเบิกเงินอุดหนุน (สูงสุด 50%) และปิดโครงการ', months: [11, 12] }
-      ],
-      tsp_rd: [
-        { step: '1. จัดทำข้อเสนอโครงการวิจัยและพัฒนา (R&D Proposal) หรือคำขอรับบริการทดสอบมาตรฐาน', months: [1, 2] },
-        { step: '2. ยื่นคำขอรับรองโครงการวิจัยต่อคณะกรรมการ สวทช. (RDC) หรือลงทะเบียนเข้าโปรแกรม TSP', months: [2, 3] },
-        { step: '3. ตรวจสอบรายละเอียดทางเทคนิค ชี้แจงเพิ่มเติม และพิจารณาอนุมัติรับรองโครงการ', months: [3, 4, 5] },
-        { step: '4. ดำเนินกิจกรรมวิจัย/ทดสอบในห้องปฏิบัติการ หรือเข้าร่วมกิจกรรมจับคู่ตลาด Scale X', months: [5, 6, 7, 8, 9, 10] },
-        { step: '5. ออกหนังสือรับรองผลทดสอบ/หนังสือรับรองโครงการวิจัย เพื่อใช้สิทธิประโยชน์ทางภาษี', months: [11, 12] }
-      ],
-      edtech_reactive: [
-        { step: '1. ประกาศเปิดรับข้อเสนอโครงการเชิงรับและยื่นคำขอผ่านระบบออนไลน์ (ปิดระบบ 16.30 น.)', months: [1] },
-        { step: '2. สำนักงานเลขานุการกองทุนฯ ตรวจสอบความครบถ้วนของเอกสารและหนังสือมอบอำนาจ', months: [1, 2] },
-        { step: '3. คณะอนุกรรมการกลั่นกรองพิจารณาข้อเสนอโครงการและชี้แจงรายละเอียด (Pitching)', months: [2, 3] },
-        { step: '4. คณะกรรมการบริหารกองทุนฯ อนุมัติ ประกาศผล และจัดทำสัญญารับทุนพร้อมหลักประกัน', months: [3, 4] },
-        { step: '5. ดำเนินงานวิจัย/พัฒนาสื่อและเทคโนโลยีดิจิทัลเพื่อการศึกษาตามแผนงวดงาน', months: [4, 5, 6, 7, 8, 9] },
-        { step: '6. ทดลองนำไปใช้งานจริงกับกลุ่มผู้เรียน/สถานศึกษา และส่งรายงานความก้าวหน้างวดกลาง', months: [8, 9, 10] },
-        { step: '7. ประเมินผลสัมฤทธิ์ทางการศึกษา ส่งมอบผลงาน/ซอร์สโค้ดตามสัญญา และปิดโครงการ', months: [11, 12] }
-      ],
-      edtech_proactive: [
-        { step: '1. เปิดรับข้อเสนอโครงการเชิงรุกผ่านกองทุนฯ เพื่อรวบรวมเสนอขอรับงบสนับสนุนจาก กสทช.', months: [1] },
-        { step: '2. คัดกรองและกลั่นกรองโครงการระดับกองทุนฯ (สป.ศธ.) ก่อนส่งคำขอตั้งงบไปยัง กสทช.', months: [2, 3] },
-        { step: '3. คณะกรรมการฝั่ง กสทช. พิจารณาให้ความเห็นชอบกรอบโครงการและจัดสรรงบประมาณ', months: [3, 4, 5] },
-        { step: '4. ประกาศผลอนุมัติ ลงนามสัญญารับทุน และเริ่มดำเนินงานพัฒนาเทคโนโลยีการศึกษา', months: [5, 6, 7, 8, 9, 10] },
-        { step: '5. ทดสอบขยายผลในสถานศึกษาเป้าหมาย ประเมินผลสัมฤทธิ์ และส่งรายงานฉบับสมบูรณ์', months: [10, 11, 12] }
-      ],
-      dtam_research: [
-        { step: '1. เข้าร่วมงานชี้แจงกรอบทุน (Open House) และศึกษากรอบโจทย์วิจัยมุ่งเป้าประจำปี', months: [1] },
-        { step: '2. พัฒนาข้อเสนอโครงการวิจัย เตรียมเอกสารจริยธรรมการวิจัย (EC) และออกหนังสือนำส่งต้นสังกัด', months: [1, 2] },
-        { step: '3. ยื่นข้อเสนอโครงการตามช่องทางและกำหนดเวลาของสำนักงานบริหารกองทุนฯ', months: [2, 3] },
-        { step: '4. ผู้ทรงคุณวุฒิและคณะอนุกรรมการกลั่นกรองพิจารณาข้อเสนอโครงการและปรับแก้ตามข้อเสนอแนะ', months: [3, 4] },
-        { step: '5. ประกาศผลอนุมัติ จัดทำสัญญารับทุน และเบิกจ่ายงวดแรก', months: [5] },
-        { step: '6. ดำเนินงานวิจัย พัฒนาระบบ/นวัตกรรม เก็บข้อมูล และส่งรายงานความก้าวหน้างวดกลาง', months: [5, 6, 7, 8, 9, 10] },
-        { step: '7. สรุปผลวิจัยฉบับสมบูรณ์ ตรวจรับผลงาน และส่งมอบตามเงื่อนไขกองทุนฯ', months: [11, 12] }
-      ],
-      dtam_project: [
-        { step: '1. ประกาศเปิดรับข้อเสนอโครงการสนับสนุนด้านภูมิปัญญาการแพทย์แผนไทยและจัดทำหนังสือนำส่ง', months: [1, 2] },
-        { step: '2. สำนักงานบริหารกองทุนฯ ตรวจสอบคุณสมบัติและเสนอคณะอนุกรรมการกลั่นกรองพิจารณา', months: [2, 3] },
-        { step: '3. คณะกรรมการบริหารกองทุนฯ อนุมัติงบประมาณและลงนามข้อตกลง/สัญญารับทุน', months: [4] },
-        { step: '4. ดำเนินกิจกรรมคุ้มครอง ส่งเสริม หรือพัฒนาระบบฐานข้อมูล/สื่อภูมิปัญญาตามแผนงาน', months: [4, 5, 6, 7, 8, 9, 10] },
-        { step: '5. ประเมินผลสัมฤทธิ์โครงการ สรุปรายงานการเงิน และส่งรายงานฉบับสมบูรณ์ปิดโครงการ', months: [11, 12] }
-      ],
-      depa_inter_innoex: [
-        { step: '1. ยื่นใบสมัครพร้อมแผนเดินทาง/แผนจับคู่ธุรกิจผ่าน LINE @depathailand และชำระค่าธรรมเนียม (30/50 บาท)', months: [1] },
-        { step: '2. สำนักงานฯ ตรวจสอบคุณสมบัติและพิจารณาคัดเลือกข้อเสนอโครงการ (โควตา 12 ราย)', months: [2] },
-        { step: '3. ประกาศผลการพิจารณาทาง www.depa.or.th และเตรียมนัดหมายจับคู่ธุรกิจล่วงหน้า', months: [3, 4] },
-        { step: '4. เดินทางเข้าร่วมงานแสดงเทคโนโลยีในต่างประเทศ (เช่น InnoEX 2027 ฮ่องกง 13–16 เม.ย. 70)', months: [5] },
-        { step: '5. สรุปรายงานความสำเร็จเชิงรูปธรรมและส่งหลักฐานค่าใช้จ่ายจริงเพื่อเบิกเงินอุดหนุนย้อนหลัง (≤70%)', months: [5, 6] },
-        { step: '6. ให้ความร่วมมือติดตามและรายงานผลเจรจาจับคู่ธุรกิจ/ความร่วมมือ/รายได้ ต่อเนื่องหลังจบงาน 1 ปี', months: [6, 7, 8, 9, 10, 11, 12] }
-      ],
-      nia_global_scaleup: [
-        { step: '1. เปิดรับสมัครออนไลน์ประจำปี (สายฮ่องกงเปิดเดือน ธ.ค. ผ่านระบบ nid.nia.or.th)', months: [1] },
-        { step: '2. คัดเลือกจากความพร้อมผลิตภัณฑ์ ฐานลูกค้า/รายได้จริง และแผนขยายตลาดต่างประเทศ', months: [2] },
-        { step: '3. ประกาศรายชื่อผู้ผ่านการคัดเลือก (ก.พ.) และยืนยันสิทธิ์ร่วมกับ NIA / depa', months: [3] },
-        { step: '4. อบรมเตรียมความพร้อมบุกตลาดต่างประเทศ (Market Readiness Workshop) และให้คำปรึกษาด้าน IP', months: [4] },
-        { step: '5. จัดแสดงผลงานออกบูธนิทรรศการและเจรจาจับคู่ธุรกิจ ณ ต่างประเทศ (เช่น InnoEX ฮ่องกง ช่วง เม.ย.)', months: [5] },
-        { step: '6. ส่งหลักฐานค่าตั๋วเครื่องบินและที่พักเพื่อเบิกเงินอุดหนุนย้อนหลังจาก depa (สูงสุด 50,000 บาท)', months: [5, 6] },
-        { step: '7. ติดตามผลความร่วมมือทางธุรกิจ ยอดขายต่างประเทศ และสรุปผลโครงการต่อเนื่อง 1 ปี', months: [6, 7, 8, 9, 10, 11, 12] }
-      ],
-      depa_digital_content: [
-        { step: '1. สมัครผ่าน LINE @depathailand แนบคลิป Pitching 2 นาที + Pitch Deck (ภาษาอังกฤษ) และชำระค่าธรรมเนียม', months: [1] },
-        { step: '2. คัดกรองด่านที่ 1 (Elevator Pitch จากคลิปและสไลด์) และด่านที่ 2 (Investor Pitch แบบ Online Pitching)', months: [2] },
-        { step: '3. พิจารณาโดยคณะทำงาน Startup Fund และอนุมัติขั้นสุดท้ายโดยคณะอนุกรรมการส่งเสริมฯ', months: [2, 3] },
-        { step: '4. ประกาศผลทาง www.depa.or.th จดจัดตั้งบริษัทจำกัด (กรณียื่นบุคคลธรรมดา S2) และลงนามสัญญา', months: [3, 4] },
-        { step: '5. พัฒนาผลงานดิจิทัลคอนเทนต์และส่งเอกสารเบิกจ่ายตามงวด (CM-01, CM-03, CM-04, CM-05 พร้อมใบเสร็จ)', months: [4, 5, 6, 7, 8, 9, 10, 11] },
-        { step: '6. ส่งหนังสือขอปิดโครงการ (CM-09/10) และดำเนินการตามเงื่อนไข Exit Plan (คืนเงินอุดหนุนหรือแปลงหุ้น)', months: [12] }
-      ]
-    };
-
     window.AGENCIES_DATA = [];
     window.ADHOC_AGENCIES_DATA = [];
-
-    const M12_TEMPLATES = window.M12_TEMPLATES;
-    const AGENCIES_DATA = window.AGENCIES_DATA;
-    const ADHOC_AGENCIES_DATA = window.ADHOC_AGENCIES_DATA;
-
-    const MONTHS_FISCAL = [
-      { idx: 10, label: 'ต.ค.' }, { idx: 11, label: 'พ.ย.' }, { idx: 12, label: 'ธ.ค.' },
-      { idx: 1, label: 'ม.ค.' }, { idx: 2, label: 'ก.พ.' }, { idx: 3, label: 'มี.ค.' },
-      { idx: 4, label: 'เม.ย.' }, { idx: 5, label: 'พ.ค.' }, { idx: 6, label: 'มิ.ย.' },
-      { idx: 7, label: 'ก.ค.' }, { idx: 8, label: 'ส.ค.' }, { idx: 9, label: 'ก.ย.' }
-    ];
-    const MONTHS_CAL = [
-      { idx: 1, label: 'ม.ค.' }, { idx: 2, label: 'ก.พ.' }, { idx: 3, label: 'มี.ค.' },
-      { idx: 4, label: 'เม.ย.' }, { idx: 5, label: 'พ.ค.' }, { idx: 6, label: 'มิ.ย.' },
-      { idx: 7, label: 'ก.ค.' }, { idx: 8, label: 'ส.ค.' }, { idx: 9, label: 'ก.ย.' },
-      { idx: 10, label: 'ต.ค.' }, { idx: 11, label: 'พ.ย.' }, { idx: 12, label: 'ธ.ค.' }
-    ];
   </script>
-
-  <!-- =========================================================================
-       2) MODULAR AGENCY DATA FILES (วางในโฟลเดอร์เดียวกันบน GitHub Pages / เครื่อง)
-       ========================================================================= -->
   <script src="data-nia.js"></script>
   <script src="data-depa.js"></script>
   <script src="data-ted.js"></script>
   <script src="data-tsp.js"></script>
   <script src="data-adhoc.js"></script>
-
-  <!-- =========================================================================
-       3) STATE, RENDER ENGINE & GOOGLE SHEETS READ-ONLY SYNC
-       ========================================================================= -->
-  <script>
-    let currentView = 'map';
-    let currentAgencyId = 'NIA';
-    let currentAdhocId = 'EdTech';
-    let timelineAxis = 'cal';
-    let masterAxis = 'cal';
-    let adhocAxis = 'cal';
-
-    function esc(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function switchMainView(view, skipScroll = false) {
-      currentView = view;
-      document.getElementById('tabBtnMap').classList.toggle('active', view === 'map');
-      document.getElementById('tabBtnTimeline').classList.toggle('active', view === 'timeline');
-      document.getElementById('tabBtnGrants').classList.toggle('active', view === 'grants');
-      document.getElementById('tabBtnAdhoc').classList.toggle('active', view === 'adhoc');
-      document.getElementById('viewMap').classList.toggle('active', view === 'map');
-      document.getElementById('viewMasterTimeline').classList.toggle('active', view === 'timeline');
-      document.getElementById('viewGrants').classList.toggle('active', view === 'grants');
-      document.getElementById('viewAdhoc').classList.toggle('active', view === 'adhoc');
-      document.getElementById('agencySubBar').classList.toggle('visible', view === 'grants');
-      document.getElementById('adhocSubBar').classList.toggle('visible', view === 'adhoc');
-      if (view === 'timeline') {
-        populateMasterAgencyFilter();
-        renderMasterTimeline();
-      } else if (view === 'grants') {
-        renderAgencyButtons();
-        renderCurrentAgency();
-      } else if (view === 'adhoc') {
-        renderAdhocButtons();
-        renderCurrentAdhocAgency();
-      }
-      if (!skipScroll) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
-
-    function renderAdhocButtons() {
-      const wrap = document.getElementById('adhocButtonsContainer');
-      if (!wrap) return;
-      let html = '<span class="agency-bar-label">เลือกกองทุนเฉพาะกิจ (นอกกลุ่มหลัก):</span>';
-      ADHOC_AGENCIES_DATA.forEach(ag => {
-        const isActive = ag.id === currentAdhocId ? 'active' : '';
-        html += `<button type="button" class="agency-pill ${isActive}" onclick="selectAdhocAgency('${esc(ag.id)}')">${esc(ag.shortName)}</button>`;
-      });
-      wrap.innerHTML = html;
-    }
-
-    function selectAdhocAgency(id) {
-      currentAdhocId = id;
-      renderAdhocButtons();
-      renderCurrentAdhocAgency();
-    }
-
-    function setAdhocAxis(axis) {
-      adhocAxis = axis;
-      renderCurrentAdhocAgency();
-    }
-
-    function renderCurrentAdhocAgency() {
-      const container = document.getElementById('adhocContentContainer');
-      if (!container) return;
-      const ag = ADHOC_AGENCIES_DATA.find(x => x.id === currentAdhocId) || ADHOC_AGENCIES_DATA[0];
-      if (!ag) {
-        container.innerHTML = `
-          <div class="pending-box">
-            <h3 style="margin:0 0 8px; color:var(--navy);">ยังไม่พบไฟล์ข้อมูลทุนเฉพาะกิจ (data-adhoc.js)</h3>
-            <p style="margin:0;">กรุณานำไฟล์ <code>data-adhoc.js</code> มาวางไว้ในโฟลเดอร์เดียวกันกับ <code>index.html</code> แล้วรีเฟรชหน้าเว็บอีกครั้ง</p>
-          </div>
-        `;
-        return;
-      }
-      const monthsList = adhocAxis === 'fiscal' ? MONTHS_FISCAL : MONTHS_CAL;
-
-      let html = `
-        <div class="agency-banner" style="background: linear-gradient(135deg, #3b2d54 0%, #1F3864 100%);">
-          <div>
-            <h2>${esc(ag.fullName)}</h2>
-            <p>หมวดทุนเฉพาะกิจนอกกลุ่มโฟกัสหลัก — รวบรวมสถิติย้อนหลังเพื่อคาดการณ์จังหวะดักยื่นเชิงรุกและรายละเอียดเกณฑ์ทุนครบทุกส่วน</p>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <span class="upstream-chip">${esc(ag.upstream)}</span>
-            ${ag.officialSite ? `<a href="${esc(ag.officialSite)}" target="_blank" rel="noopener" style="background:#ffffff; color:var(--navy); font-weight:700; font-size:13px; padding:6px 14px; border-radius:999px;">เว็บไซต์ทางการ ↗</a>` : ''}
-          </div>
-        </div>
-
-        <!-- PART 1: Proactive Forecast Calendar + Historical 2567-2570 Log -->
-        <div class="card">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
-            <div>
-              <h3 class="section-heading">ส่วนที่ 1: ปฏิทินคาดการณ์ล่วงหน้า &amp; สถิติย้อนหลัง (ปีงบประมาณ 2567 – 2570)</h3>
-              <p class="section-sub" style="margin-bottom:0;">แยกแสดงระหว่าง "ช่วงเปิดรับรอบหลักประจำปี" (ที่ควรวางแผนดักเชิงรุก) กับ "รอบเสริมเก็บตกงบเหลือ" (ที่ไม่ได้เปิดทุกปีและมีเวลาสั้นมาก)</p>
-            </div>
-            <div class="axis-toggle">
-              <button type="button" class="axis-btn ${adhocAxis === 'cal' ? 'active' : ''}" onclick="setAdhocAxis('cal')">ปีปฏิทิน (ม.ค. – ธ.ค.)</button>
-              <button type="button" class="axis-btn ${adhocAxis === 'fiscal' ? 'active' : ''}" onclick="setAdhocAxis('fiscal')">ปีงบประมาณ (ต.ค. – ก.ย.)</button>
-            </div>
-          </div>
-
-          <div class="legend-bar" aria-label="คำอธิบายสัญลักษณ์ตารางทุนเฉพาะกิจ">
-            <span class="legend-title">คำอธิบายสัญลักษณ์:</span>
-            <span class="legend-item"><span class="status-dot dot-green"></span> ยื่นได้ทันที</span>
-            <span class="legend-item"><span class="status-dot dot-amber"></span> มีเงื่อนไขเชิงกลยุทธ์ (เช่น ควรจับคู่สถานศึกษา / ระวัง IP)</span>
-            <span class="legend-item"><span style="display:inline-block; width:18px; height:14px; background:var(--peach); border:1px solid var(--border); border-radius:3px;"></span> <strong>เปิดรับ</strong> = รอบหลักประจำปี</span>
-            <span class="legend-item"><span style="display:inline-block; width:18px; height:14px; background:#fff8e6; border:1px dashed #b57b00; border-radius:3px;"></span> <strong>รอบเสริม*</strong> = รอบเก็บตกงบเหลือ (ไม่แน่นอน)</span>
-          </div>
-
-          <div class="table-scroll" style="margin-bottom:20px;">
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th class="left" style="width:27%; min-width:250px;">ประเภททุนย่อย (คลิกเพื่อดูรายละเอียด)</th>
-                  <th style="width:74px; min-width:74px;">ความพร้อม</th>
-                  ${monthsList.map(m => `<th class="col-month">${m.label}</th>`).join('')}
-                  <th class="left" style="width:23%; min-width:230px;">จังหวะเปิดรับอ้างอิง</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${ag.grants.map(g => {
-                  const dotClass = g.readinessType === 'green' ? 'dot-green' : (g.readinessType === 'amber' ? 'dot-amber' : 'dot-red');
-                  const dotHtml = `<span class="status-dot ${dotClass}" title="${esc(g.readinessLabel)}" aria-label="${esc(g.readinessLabel)}"></span>`;
-                  return `
-                    <tr>
-                      <td class="left">
-                        <button type="button" onclick="scrollToGrant('${esc(g.code)}')" style="font-weight:700; color:var(--navy); background:none; border:none; padding:0; text-align:left; cursor:pointer; font-size:14px; line-height:1.45;">${esc(g.name)}</button>
-                      </td>
-                      <td>${dotHtml}</td>
-                      ${monthsList.map(m => {
-                        if (g.yearRound) return `<td class="cell-year-round">ตลอดปี</td>`;
-                        const isMain = (g.openMonths || []).includes(m.idx);
-                        const isExtra = (g.extraMonths || []).includes(m.idx);
-                        if (isMain) return `<td class="cell-active">เปิดรับ</td>`;
-                        if (isExtra) return `<td class="cell-adhoc-extra">รอบเสริม*</td>`;
-                        return `<td></td>`;
-                      }).join('')}
-                      <td class="left" style="font-size:13px; color:var(--ink-sec); line-height:1.45;">${esc(g.roundNote)}</td>
-                    </tr>
-                  `;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-
-          <h4 class="sub-head" style="margin-top:6px;">บันทึกสถิติการเปิดรับสมัครย้อนหลัง (ปีงบประมาณ 2567 – 2570) เพื่อใช้วางแผนล่วงหน้า</h4>
-          <div class="table-scroll">
-            <table class="doc-table" style="min-width:860px;">
-              <thead>
-                <tr>
-                  ${(ag.historyHeaders || []).map(h => `<th class="left" style="width:${esc(h.width)};">${esc(h.label)}</th>`).join('')}
-                </tr>
-              </thead>
-              <tbody>
-                ${(ag.historyRows || []).map((cells, idx, arr) => `
-                  <tr style="${idx === arr.length - 1 ? 'background:#eef4ff; font-weight:600;' : ''}">
-                    ${cells.map((c, cIdx) => cIdx === 0
-                      ? `<td class="left"><strong>${esc(c)}</strong></td>`
-                      : `<td class="left">${esc(c)}</td>`
-                    ).join('')}
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- PART 2: Shared Base Info -->
-        <div class="card">
-          <h3 class="section-heading">ส่วนที่ 2: ข้อมูลพื้นฐาน คุณสมบัติกลาง และเงื่อนไขสำคัญ (${esc(ag.shortName)})</h3>
-          <p class="section-sub">หลักเกณฑ์พื้นฐานและข้อกำหนดด้านสิทธิ์ผลงานที่ใช้ร่วมกันภายใต้ ${esc(ag.fullName)}</p>
-          <ul class="info-list">
-            ${ag.baseInfo.map(item => `<li>${item}</li>`).join('')}
-          </ul>
-        </div>
-
-        <!-- PART 3: Detailed Grant Cards -->
-        <div class="card" style="background:transparent; border:none; box-shadow:none; padding:0;">
-          <h3 class="section-heading">ส่วนที่ 3: ข้อมูลเฉพาะของแต่ละประเภททุนย่อย (${esc(ag.shortName)})</h3>
-          <p class="section-sub">รายละเอียดครบทั้ง 6 หัวข้อสรุป ตารางขั้นตอนเดือนที่ 1–12 สิ่งที่ต้องเตรียม KPI และกลยุทธ์เข้าทำเชิงรุก</p>
-
-          <div class="jump-bar">
-            ${ag.grants.map(g => `
-              <button type="button" class="jump-link" onclick="scrollToGrant('${esc(g.code)}')">${esc(g.name)}</button>
-            `).join('')}
-          </div>
-
-          ${ag.grants.map(g => {
-            const badgeClass = g.readinessType === 'green' ? 'ready-green' : (g.readinessType === 'amber' ? 'ready-amber' : 'ready-red');
-            return `
-              <article id="grant-${esc(g.code)}" class="grant-card">
-                <div class="grant-card-head">
-                  <h3>${esc(g.name)}</h3>
-                  <span class="readiness-badge ${badgeClass}">${esc(g.readinessLabel)}</span>
-                </div>
-                <div class="grant-card-body">
-
-                  <h4 class="sub-head">สรุปข้อมูลพื้นฐานของทุน</h4>
-                  <div class="summary-grid">
-                    <div class="summary-item"><strong>1) ประเภททุน</strong>${esc(g.summary.type)}</div>
-                    <div class="summary-item"><strong>2) สัดส่วนและวงเงินสนับสนุน</strong>${esc(g.summary.funding)}</div>
-                    <div class="summary-item"><strong>3) ระยะเวลาดำเนินโครงการ</strong>${esc(g.summary.duration)}</div>
-                    <div class="summary-item"><strong>4) คุณสมบัติผู้สมัคร</strong>${esc(g.summary.eligibility)}</div>
-                    <div class="summary-item"><strong>5) หมวดค่าใช้จ่ายที่สนับสนุน</strong>${esc(g.summary.expenses)}</div>
-                    <div class="summary-item"><strong>6) เงื่อนไขผูกพันหลังจบโครงการ / กรรมสิทธิ์ IP</strong>${esc(g.summary.obligation)}</div>
-                  </div>
-
-                  <h4 class="sub-head">Timeline การขอรับทุนและการดำเนินโครงการ (ลำดับเดือนที่ 1 – 12)</h4>
-                  <p style="margin:0 0 10px; font-size:14px; color:var(--ink-sec);"><strong>ช่วงเปิดรับสมัครอ้างอิง:</strong> ${esc(g.roundNote)}</p>
-                  ${renderM12Table(g.m12Key, g.m12Steps)}
-
-                  <h4 class="sub-head">สิ่งที่ต้องเตรียม</h4>
-                  <ul class="info-list">
-                    ${g.prepItems.map(x => `<li>${esc(x)}</li>`).join('')}
-                  </ul>
-
-                  <h4 class="sub-head">KPI ที่ใช้ในการวัด</h4>
-                  <ul class="info-list">
-                    ${g.kpis.map(x => `<li>${esc(x)}</li>`).join('')}
-                  </ul>
-
-                  <h4 class="sub-head">การวิเคราะห์ข้อจำกัดและแนวทางเข้าทำเชิงรุก (อ้างอิงบริบท Software House ปี 2563)</h4>
-                  <div class="limitation-box">
-                    <ul>
-                      ${g.limitations.map(x => `<li>${x}</li>`).join('')}
-                    </ul>
-                  </div>
-
-                  <h4 class="sub-head">แหล่งข้อมูลอ้างอิงทางการ</h4>
-                  <ul class="ref-list">
-                    ${g.refs.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a></li>`).join('')}
-                  </ul>
-
-                </div>
-              </article>
-            `;
-          }).join('')}
-        </div>
-      `;
-
-      container.innerHTML = html;
-    }
-
-    function setMasterAxis(axis) {
-      masterAxis = axis;
-      document.getElementById('masterAxisFiscal').classList.toggle('active', axis === 'fiscal');
-      document.getElementById('masterAxisCal').classList.toggle('active', axis === 'cal');
-      renderMasterTimeline();
-    }
-
-    function populateMasterAgencyFilter() {
-      const sel = document.getElementById('masterFilterAgency');
-      if (!sel) return;
-      const prev = sel.value || 'ALL';
-      let opts = '<option value="ALL">ทุกหน่วยงานทั้งหมด</option>';
-      AGENCIES_DATA.filter(a => a.ready).forEach(ag => {
-        opts += `<option value="${esc(ag.id)}">${esc(ag.shortName)} — ${esc(ag.fullName)}</option>`;
-      });
-      sel.innerHTML = opts;
-      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
-    }
-
-    function openGrantFromMaster(agencyId, code) {
-      currentAgencyId = agencyId;
-      switchMainView('grants', true);
-      setTimeout(() => { scrollToGrant(code); }, 60);
-    }
-
-    function openAdhocGrantFromMaster(adhocId, code) {
-      currentAdhocId = adhocId;
-      switchMainView('adhoc', true);
-      setTimeout(() => { scrollToGrant(code); }, 60);
-    }
-
-    function renderMasterTimeline() {
-      const wrap = document.getElementById('masterTimelineTableWrap');
-      if (!wrap) return;
-      const filterAg = document.getElementById('masterFilterAgency').value;
-      const filterReady = document.getElementById('masterFilterReady').value;
-      const monthsList = masterAxis === 'fiscal' ? MONTHS_FISCAL : MONTHS_CAL;
-
-      const agencies = AGENCIES_DATA.filter(ag => ag.ready && (filterAg === 'ALL' || ag.id === filterAg));
-      let hasAnyRow = false;
-
-      let html = `
-        <div class="table-scroll">
-          <table class="doc-table">
-            <thead>
-              <tr>
-                <th class="left" style="width:27%; min-width:260px;">โครงการทุนย่อย (คลิกเพื่อดูเกณฑ์เชิงลึก)</th>
-                <th style="width:74px; min-width:74px;">ความพร้อม</th>
-                ${monthsList.map(m => `<th class="col-month ${m.idx === 12 ? 'col-now' : ''}" title="${m.idx === 12 ? 'เดือนปัจจุบัน (ธ.ค. 2569)' : ''}">${m.label}</th>`).join('')}
-                <th class="left" style="width:23%; min-width:230px;">กรอบเวลาอ้างอิงจากประกาศ</th>
-              </tr>
-            </thead>
-            <tbody>
-      `;
-
-      agencies.forEach(ag => {
-        const matchedGrants = (ag.grants || []).filter(g => filterReady === 'ALL' || g.readinessType === filterReady);
-        if (matchedGrants.length === 0) return;
-        hasAnyRow = true;
-
-        html += `
-          <tr class="agency-group-row">
-            <td colspan="15">${esc(ag.fullName)} <span style="font-weight:400; font-size:13px; color:#3b5278;">(${esc(ag.upstream)})</span></td>
-          </tr>
-        `;
-
-        matchedGrants.forEach(g => {
-          const dotClass = g.readinessType === 'green'
-            ? 'dot-green'
-            : (g.readinessType === 'amber' ? 'dot-amber' : 'dot-red');
-          const dotHtml = `<span class="status-dot ${dotClass}" title="${esc(g.readinessLabel)}" aria-label="${esc(g.readinessLabel)}"></span>`;
-
-          html += `
-            <tr>
-              <td class="left">
-                <button type="button" onclick="openGrantFromMaster('${esc(ag.id)}', '${esc(g.code)}')" style="font-weight:700; color:var(--navy); background:none; border:none; padding:0; text-align:left; cursor:pointer; font-size:14px; line-height:1.45;">
-                  [${esc(ag.shortName)}] ${esc(g.name)}
-                </button>
-              </td>
-              <td>${dotHtml}</td>
-              ${monthsList.map(m => {
-                if (g.yearRound) return `<td class="cell-year-round">ตลอดปี</td>`;
-                const isOpen = g.openMonths.includes(m.idx);
-                return `<td class="${isOpen ? 'cell-active' : ''}">${isOpen ? 'เปิดรับ' : ''}</td>`;
-              }).join('')}
-              <td class="left" style="font-size:13px; color:var(--ink-sec); line-height:1.45;">${esc(g.roundNote)}</td>
-            </tr>
-          `;
-        });
-      });
-
-      if (!hasAnyRow) {
-        const emptyMsg = AGENCIES_DATA.length === 0
-          ? 'ยังไม่พบไฟล์ข้อมูลหน่วยงาน (กรุณาวางไฟล์ data-nia.js, data-depa.js, data-ted.js, data-tsp.js ในโฟลเดอร์เดียวกัน)'
-          : 'ไม่พบโครงการทุนที่ตรงกับตัวกรองที่เลือก';
-        html += `<tr><td colspan="15" style="padding:28px; color:var(--muted);">${esc(emptyMsg)}</td></tr>`;
-      }
-
-      html += `</tbody></table></div>`;
-      wrap.innerHTML = html;
-    }
-
-    function openAgencyFromMap(agencyId) {
-      currentAgencyId = agencyId;
-      switchMainView('grants');
-    }
-
-    function selectAgency(agencyId) {
-      currentAgencyId = agencyId;
-      renderAgencyButtons();
-      renderCurrentAgency();
-    }
-
-    function setAxis(axis) {
-      timelineAxis = axis;
-      renderCurrentAgency();
-    }
-
-    function scrollToGrant(code) {
-      const el = document.getElementById('grant-' + code);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function renderAgencyButtons() {
-      const wrap = document.getElementById('agencyButtonsContainer');
-      let html = '<span class="agency-bar-label">เลือกหน่วยงาน:</span>';
-      AGENCIES_DATA.forEach(ag => {
-        const isActive = ag.id === currentAgencyId ? 'active' : '';
-        html += `<button type="button" class="agency-pill ${isActive}" onclick="selectAgency('${esc(ag.id)}')">${esc(ag.shortName)}</button>`;
-      });
-      wrap.innerHTML = html;
-    }
-
-    function renderM12Table(m12Key, customSteps) {
-      const rows = Array.isArray(customSteps) ? customSteps : (M12_TEMPLATES[m12Key] || []);
-      let html = `<div class="table-scroll"><table class="doc-table"><thead><tr><th class="left" style="width:42%;">กิจกรรม</th>`;
-      for (let m = 1; m <= 12; m++) {
-        html += `<th style="width:4.8%;">${m}</th>`;
-      }
-      html += `</tr></thead><tbody>`;
-      rows.forEach(r => {
-        html += `<tr><td class="left">${esc(r.step)}</td>`;
-        for (let m = 1; m <= 12; m++) {
-          const active = r.months.includes(m);
-          html += `<td class="${active ? 'cell-active' : ''}"></td>`;
-        }
-        html += `</tr>`;
-      });
-      html += `</tbody></table></div>`;
-      return html;
-    }
-
-    function renderCurrentAgency() {
-      const container = document.getElementById('agencyContentContainer');
-      const ag = AGENCIES_DATA.find(x => x.id === currentAgencyId) || AGENCIES_DATA[0];
-      if (!ag) {
-        container.innerHTML = `
-          <div class="pending-box">
-            <h3 style="margin:0 0 8px; color:var(--navy);">ยังไม่พบไฟล์ข้อมูลหน่วยงานหลัก (data-*.js)</h3>
-            <p style="margin:0;">กรุณานำไฟล์ <code>data-nia.js</code>, <code>data-depa.js</code>, <code>data-ted.js</code> และ <code>data-tsp.js</code> มาวางไว้ในโฟลเดอร์เดียวกันกับ <code>index.html</code> แล้วรีเฟรชหน้าเว็บอีกครั้ง</p>
-          </div>
-        `;
-        return;
-      }
-
-      let html = `
-        <div class="agency-banner">
-          <div>
-            <h2>${esc(ag.fullName)}</h2>
-            <p>สรุปปฏิทินเปิดรับสมัคร คุณสมบัติกลาง และรายละเอียดเชิงลึกของแต่ละทุนย่อย</p>
-          </div>
-          <div class="upstream-chip">${esc(ag.upstream)}</div>
-        </div>
-      `;
-
-      if (!ag.ready) {
-        html += `
-          <div class="pending-box">
-            <h3 style="margin:0 0 8px; color:var(--navy);">เตรียมบรรจุข้อมูลของ ${esc(ag.shortName)} ใน${esc(ag.nextPhase || 'รอบถัดไป')}</h3>
-            <p style="margin:0;">โครงสร้างปุ่มและหน้าเพจของ <strong>${esc(ag.fullName)}</strong> พร้อมรองรับแล้ว</p>
-          </div>
-        `;
-        container.innerHTML = html;
-        return;
-      }
-
-      const monthsList = timelineAxis === 'fiscal' ? MONTHS_FISCAL : MONTHS_CAL;
-
-      // PART 1: Open Window Forecast Timeline
-      html += `
-        <div class="card">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
-            <div>
-              <h3 class="section-heading">ส่วนที่ 1: Timeline ช่วงเวลาที่เปิดรับสมัครของ ${esc(ag.shortName)} (คาดการณ์รายปี)</h3>
-              <p class="section-sub" style="margin-bottom:0;">แสดงเฉพาะช่วงเปิดรับยื่นข้อเสนอถึงวันปิดรับสมัคร อ้างอิงจากสถิติประกาศย้อนหลังและปีงบประมาณล่าสุด</p>
-            </div>
-            <div class="axis-toggle">
-              <button type="button" class="axis-btn ${timelineAxis === 'cal' ? 'active' : ''}" onclick="setAxis('cal')">ปีปฏิทิน (ม.ค. – ธ.ค.)</button>
-              <button type="button" class="axis-btn ${timelineAxis === 'fiscal' ? 'active' : ''}" onclick="setAxis('fiscal')">ปีงบประมาณ (ต.ค. – ก.ย.)</button>
-            </div>
-          </div>
-
-          <div class="legend-bar" aria-label="คำอธิบายสัญลักษณ์ความพร้อม">
-            <span class="legend-title">สัญลักษณ์ความพร้อม:</span>
-            <span class="legend-item"><span class="status-dot dot-green"></span> ยื่นได้ในนามบริษัทเดิมทันที</span>
-            <span class="legend-item"><span class="status-dot dot-amber"></span> ต้องใช้เงื่อนไขเสริม (เช่น เปิดบริษัทใหม่ / Digital Provider)</span>
-            <span class="legend-item"><span class="status-dot dot-red"></span> รอผลิตภัณฑ์สมบูรณ์พร้อมขาย (TRL 7–9 / มียอดขายแล้ว)</span>
-          </div>
-
-          <div class="table-scroll">
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th class="left" style="width:27%; min-width:250px;">โครงการทุนย่อย</th>
-                  <th style="width:74px; min-width:74px;">ความพร้อม</th>
-                  ${monthsList.map(m => `<th class="col-month ${m.idx === 12 ? 'col-now' : ''}" title="${m.idx === 12 ? 'เดือนปัจจุบัน (ธ.ค. 2569)' : ''}">${m.label}</th>`).join('')}
-                  <th class="left" style="width:23%; min-width:230px;">กรอบเวลาอ้างอิงจากประกาศ</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${ag.grants.map(g => {
-                  const dotClass = g.readinessType === 'green'
-                    ? 'dot-green'
-                    : (g.readinessType === 'amber' ? 'dot-amber' : 'dot-red');
-                  const dotHtml = `<span class="status-dot ${dotClass}" title="${esc(g.readinessLabel)}" aria-label="${esc(g.readinessLabel)}"></span>`;
-                  return `
-                  <tr>
-                    <td class="left">
-                      <button type="button" onclick="scrollToGrant('${esc(g.code)}')" style="font-weight:700; color:var(--navy); background:none; border:none; padding:0; text-align:left; cursor:pointer; font-size:14px; line-height:1.45;">${esc(g.name)}</button>
-                    </td>
-                    <td>${dotHtml}</td>
-                    ${monthsList.map(m => {
-                      if (g.yearRound) return `<td class="cell-year-round">ตลอดปี</td>`;
-                      const isOpen = g.openMonths.includes(m.idx);
-                      return `<td class="${isOpen ? 'cell-active' : ''}">${isOpen ? 'เปิดรับ' : ''}</td>`;
-                    }).join('')}
-                    <td class="left" style="font-size:13px; color:var(--ink-sec); line-height:1.45;">${esc(g.roundNote)}</td>
-                  </tr>
-                `;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-
-      // PART 2: Base Info & Shared Eligibility
-      html += `
-        <div class="card">
-          <h3 class="section-heading">ส่วนที่ 2: ข้อมูลพื้นฐานและคุณสมบัติกลางของผู้ขอรับทุน (${esc(ag.shortName)})</h3>
-          <p class="section-sub">หลักเกณฑ์พื้นฐานที่ใช้ร่วมกันสำหรับทุกกลไกทุนภายใต้ ${esc(ag.fullName)}</p>
-          <ul class="info-list">
-            ${ag.baseInfo.map(item => `<li>${item}</li>`).join('')}
-          </ul>
-          ${Array.isArray(ag.operationalGuide) && ag.operationalGuide.length > 0 ? `
-            <h4 class="sub-head" style="margin-top:22px;">รายละเอียดขั้นตอนการสมัคร กระบวนการพิจารณา การเบิกจ่าย และเงื่อนไข Exit Plan (${esc(ag.shortName)})</h4>
-            <div class="guide-grid">
-              ${ag.operationalGuide.map(box => `
-                <div class="guide-box">
-                  <h4>${esc(box.title)}</h4>
-                  ${box.ordered
-                    ? `<ol>${box.items.map(it => `<li>${it}</li>`).join('')}</ol>`
-                    : `<ul>${box.items.map(it => `<li>${it}</li>`).join('')}</ul>`
-                  }
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
-        </div>
-      `;
-
-      // PART 3: Sub-Grant Detailed Cards
-      html += `
-        <div class="card" style="background:transparent; border:none; box-shadow:none; padding:0;">
-          <h3 class="section-heading">ส่วนที่ 3: ข้อมูลเฉพาะของแต่ละทุนย่อย (${esc(ag.shortName)})</h3>
-          <p class="section-sub">คลิกชื่อทุนในแถบด้านล่างเพื่อข้ามไปยังรายละเอียดของแต่ละโครงการ</p>
-
-          <div class="jump-bar">
-            ${ag.grants.map(g => `
-              <button type="button" class="jump-link" onclick="scrollToGrant('${esc(g.code)}')">${esc(g.name)}</button>
-            `).join('')}
-          </div>
-
-          ${ag.grants.map(g => {
-            const badgeClass = g.readinessType === 'green' ? 'ready-green' : (g.readinessType === 'amber' ? 'ready-amber' : 'ready-red');
-            return `
-              <article id="grant-${esc(g.code)}" class="grant-card">
-                <div class="grant-card-head">
-                  <h3>${esc(g.name)}</h3>
-                  <span class="readiness-badge ${badgeClass}">${esc(g.readinessLabel)}</span>
-                </div>
-                <div class="grant-card-body">
-
-                  <h4 class="sub-head">สรุปข้อมูลพื้นฐานของทุน</h4>
-                  <div class="summary-grid">
-                    <div class="summary-item"><strong>1) ประเภททุน</strong>${esc(g.summary.type)}</div>
-                    <div class="summary-item"><strong>2) สัดส่วนและวงเงินสนับสนุน</strong>${esc(g.summary.funding)}</div>
-                    <div class="summary-item"><strong>3) ระยะเวลาดำเนินโครงการ</strong>${esc(g.summary.duration)}</div>
-                    <div class="summary-item"><strong>4) คุณสมบัติผู้สมัคร</strong>${esc(g.summary.eligibility)}</div>
-                    <div class="summary-item"><strong>5) หมวดค่าใช้จ่ายที่สนับสนุน</strong>${esc(g.summary.expenses)}</div>
-                    <div class="summary-item"><strong>6) เงื่อนไขผูกพันหลังจบโครงการ / การคืนเงิน</strong>${esc(g.summary.obligation)}</div>
-                  </div>
-
-                  ${Array.isArray(g.currentSchedule) && g.currentSchedule.length > 0 ? `
-                    <h4 class="sub-head">Timeline รอบปัจจุบันที่กำลังเปิดรับสมัคร (ยังมีเวลาตัดสินใจ)</h4>
-                    <div class="table-scroll" style="margin-bottom:16px;">
-                      <table class="doc-table" style="min-width:680px;">
-                        <thead>
-                          <tr>
-                            <th class="left" style="width:28%;">กำหนดเวลาจริง</th>
-                            <th class="left" style="width:72%;">ขั้นตอนการดำเนินงานตามประกาศรอบปัจจุบัน</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          ${g.currentSchedule.map((cs, csIdx) => `
-                            <tr style="${csIdx === 0 ? 'background:var(--peach-soft);' : ''}">
-                              <td class="left"><strong>${esc(cs.period)}</strong></td>
-                              <td class="left">${esc(cs.activity)}</td>
-                            </tr>
-                          `).join('')}
-                        </tbody>
-                      </table>
-                    </div>
-                  ` : ''}
-
-                  <h4 class="sub-head">Timeline การขอรับทุนและการดำเนินโครงการ (ลำดับเดือนที่ 1 – 12)</h4>
-                  <p style="margin:0 0 10px; font-size:14px; color:var(--ink-sec);"><strong>ช่วงเปิดรับสมัครอ้างอิง:</strong> ${esc(g.roundNote)}</p>
-                  ${renderM12Table(g.m12Key, g.m12Steps)}
-
-                  <h4 class="sub-head">สิ่งที่ต้องเตรียม</h4>
-                  <ul class="info-list">
-                    ${g.prepItems.map(x => `<li>${esc(x)}</li>`).join('')}
-                  </ul>
-
-                  <h4 class="sub-head">KPI ที่ใช้ในการวัด</h4>
-                  <ul class="info-list">
-                    ${g.kpis.map(x => `<li>${esc(x)}</li>`).join('')}
-                  </ul>
-
-                  <h4 class="sub-head">การวิเคราะห์ข้อจำกัดและแนวทางแก้ไข (อ้างอิงบริบท Software House ปี 2563: กลุ่ม PoC และกลุ่มที่มี Prototype)</h4>
-                  <div class="limitation-box">
-                    <ul>
-                      ${g.limitations.map(x => `<li>${x}</li>`).join('')}
-                    </ul>
-                  </div>
-
-                  <h4 class="sub-head">แหล่งข้อมูลอ้างอิงทางการ</h4>
-                  <ul class="ref-list">
-                    ${g.refs.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a></li>`).join('')}
-                  </ul>
-
-                </div>
-              </article>
-            `;
-          }).join('')}
-        </div>
-      `;
-
-      container.innerHTML = html;
-    }
-
-    // Google Sheets Read-Only Sync
-    const DEFAULT_SHEET_READ_URL = '';
-    const SHEET_URL_STORAGE_KEY = 'grant_db_readonly_sheet_url_v1';
-
-    function getReadOnlyGasCode() {
-      return `const SPREADSHEET_ID = '17cpFkOi2Z0iXL7_FT5WWlQgMqb3LujzuLjDE2_jvpCs';
-
-function doGet() {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  const sh = ss.getSheetByName('1_TopDown_Grants');
-  if (!sh || sh.getLastRow() < 2) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: true, grants: [] }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-  const rows = sh.getDataRange().getValues();
-  const headers = rows[0];
-  const grants = rows.slice(1)
-    .filter(r => r.some(c => String(c).trim() !== ''))
-    .map(r => {
-      const obj = {};
-      headers.forEach((h, i) => { obj[h] = r[i]; });
-      return obj;
-    });
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, grants: grants }))
-    .setMimeType(ContentService.MimeType.JSON);
-}`;
-    }
-
-    function togglePinBox() {
-      const box = document.getElementById('pinBox');
-      const inp = document.getElementById('sheetPinInput');
-      if (!box || !inp) return;
-      const willOpen = !box.classList.contains('open');
-      box.classList.toggle('open', willOpen);
-      inp.value = '';
-      inp.classList.remove('pin-error');
-      if (willOpen) {
-        setTimeout(() => inp.focus(), 30);
-      }
-    }
-
-    function closePinBox() {
-      const box = document.getElementById('pinBox');
-      const inp = document.getElementById('sheetPinInput');
-      if (box) box.classList.remove('open');
-      if (inp) {
-        inp.value = '';
-        inp.classList.remove('pin-error');
-      }
-    }
-
-    function handlePinInput(inp) {
-      inp.classList.remove('pin-error');
-      const val = String(inp.value || '').trim();
-      if (val.length < 3) return;
-      if (val === '000') {
-        closePinBox();
-        document.getElementById('pinTriggerBtn').style.display = 'none';
-        document.getElementById('sheetUnlockedGroup').classList.add('unlocked');
-      } else {
-        inp.classList.add('pin-error');
-        setTimeout(() => {
-          inp.value = '';
-          inp.classList.remove('pin-error');
-        }, 350);
-      }
-    }
-
-    function lockSheetMenu() {
-      document.getElementById('sheetUnlockedGroup').classList.remove('unlocked');
-      document.getElementById('pinTriggerBtn').style.display = 'inline-flex';
-      closePinBox();
-    }
-
-    function openSheetModal() {
-      let saved = DEFAULT_SHEET_READ_URL;
-      try { saved = localStorage.getItem(SHEET_URL_STORAGE_KEY) || DEFAULT_SHEET_READ_URL; } catch (e) {}
-      document.getElementById('sheetReadUrlInput').value = saved;
-      document.getElementById('gasReadSnippet').textContent = getReadOnlyGasCode();
-      document.getElementById('sheetModal').classList.add('open');
-    }
-
-    function closeSheetModal() {
-      document.getElementById('sheetModal').classList.remove('open');
-    }
-
-    function copyGasReadCode() {
-      const txt = document.getElementById('gasReadSnippet').textContent;
-      navigator.clipboard.writeText(txt).then(() => {
-        document.getElementById('sheetSyncMsg').textContent = 'คัดลอกโค้ด Apps Script เรียบร้อยแล้ว';
-      }).catch(() => {});
-    }
-
-    function parseThaiMonths(str) {
-      const map = { 'ม.ค.':1,'ก.พ.':2,'มี.ค.':3,'เม.ย.':4,'พ.ค.':5,'มิ.ย.':6,'ก.ค.':7,'ส.ค.':8,'ก.ย.':9,'ต.ค.':10,'พ.ย.':11,'ธ.ค.':12 };
-      const s = String(str || '');
-      if (s.includes('ตลอดปี')) return { yearRound: true, months: [1,2,3,4,5,6,7,8,9,10,11,12] };
-      const found = [];
-      Object.keys(map).forEach(k => { if (s.includes(k)) found.push(map[k]); });
-      return { yearRound: false, months: found };
-    }
-
-    async function saveAndPullSheet(silent = false) {
-      const inputEl = document.getElementById('sheetReadUrlInput');
-      const msgEl = document.getElementById('sheetSyncMsg');
-      let url = inputEl ? inputEl.value.trim() : DEFAULT_SHEET_READ_URL;
-      if (!url) {
-        try { url = localStorage.getItem(SHEET_URL_STORAGE_KEY) || ''; } catch (e) {}
-      }
-      if (!url) {
-        if (!silent && msgEl) msgEl.textContent = 'กรุณาวางลิงก์ Web App URL ก่อนกดดึงข้อมูล';
-        return;
-      }
-      try { localStorage.setItem(SHEET_URL_STORAGE_KEY, url); } catch (e) {}
-      if (!silent && msgEl) msgEl.textContent = 'กำลังดึงข้อมูลจาก Google Sheets...';
-
-      try {
-        const res = await fetch(url);
-        const json = await res.json();
-        if (json && json.ok && Array.isArray(json.grants)) {
-          let addedCount = 0;
-          json.grants.forEach((row, idx) => {
-            const agName = String(row.Agency || '').trim();
-            const gName = String(row.Grant_Name || '').trim();
-            if (!agName || !gName) return;
-
-            let ag = AGENCIES_DATA.find(a => a.id.toLowerCase() === agName.toLowerCase());
-            if (!ag) {
-              ag = {
-                id: agName,
-                shortName: agName,
-                fullName: agName,
-                upstream: 'ต้นน้ำ: ' + (row.Ministry_Source || 'ข้อมูลเพิ่มเติมจาก Google Sheets'),
-                ready: true,
-                baseInfo: ['ข้อมูลโครงการที่ดึงเพิ่มเติมจากไฟล์ Google Sheets (แท็บ 1_TopDown_Grants)'],
-                grants: []
-              };
-              AGENCIES_DATA.push(ag);
-            }
-            const exists = ag.grants.some(g => g.name.includes(gName) || (row.Grant_ID && g.code === row.Grant_ID));
-            if (!exists) {
-              const mInfo = parseThaiMonths(row.Open_Months);
-              ag.grants.push({
-                code: row.Grant_ID || ('SH-' + (idx + 1)),
-                name: gName,
-                readinessType: 'amber',
-                readinessLabel: '🟡 ข้อมูลเพิ่มเติมจาก Google Sheets (ตรวจสอบเกณฑ์เฉพาะรอบประกาศ)',
-                openMonths: mInfo.months,
-                yearRound: mInfo.yearRound,
-                roundNote: (row.Rounds_Per_Year ? row.Rounds_Per_Year + ' | ' : '') + (row.Open_Months || 'ตามประกาศ'),
-                summary: {
-                  type: row.Platform_Category || '-',
-                  funding: (row.Max_Funding || '-') + (row.CoPay_Condition ? ' (' + row.CoPay_Condition + ')' : ''),
-                  duration: 'ตามกรอบประกาศของโครงการ',
-                  eligibility: row.Key_Requirements || 'ตามเกณฑ์ของหน่วยงาน',
-                  expenses: 'ตามหมวดค่าใช้จ่ายในประกาศทางการ',
-                  obligation: row.CoPay_Condition || 'ตรวจสอบเงื่อนไขในประกาศทางการ'
-                },
-                m12Key: 'nia_mandatory_std',
-                prepItems: [row.Key_Requirements || 'เอกสารนิติบุคคลและข้อเสนอโครงการตามแบบฟอร์มหน่วยงาน'],
-                kpis: [row.Target_Focus || 'ผลลัพธ์ตามตัวชี้วัดของโครงการ'],
-                limitations: ['ข้อมูลนำเข้าเพิ่มเติมจาก Google Sheets — ตรวจสอบระดับความพร้อม (PoC / Prototype) และอายุนิติบุคคลเทียบกับประกาศรอบล่าสุด'],
-                refs: (row.Official_URL && /^https?:\/\//i.test(row.Official_URL))
-                  ? [{ label: 'หน้าประกาศอ้างอิงจากชีต', url: row.Official_URL }]
-                  : []
-              });
-              addedCount++;
-            }
-          });
-          renderAgencyButtons();
-          populateMasterAgencyFilter();
-          if (currentView === 'timeline') renderMasterTimeline();
-          if (currentView === 'grants') renderCurrentAgency();
-          if (!silent && msgEl) {
-            msgEl.textContent = addedCount > 0
-              ? `ดึงข้อมูลสำเร็จ เพิ่มรายการทุนใหม่จากชีต ${addedCount} รายการแล้ว`
-              : 'เชื่อมต่อชีตสำเร็จ (ข้อมูลในหน้าเว็บเป็นชุดล่าสุดครบถ้วนแล้ว)';
-          }
-        }
-      } catch (err) {
-        if (!silent && msgEl) msgEl.textContent = 'ไม่สามารถเชื่อมต่อลิงก์ได้ กรุณาตรวจสอบสิทธิ์ Anyone ของ Web App URL';
-      }
-    }
-
-    renderAgencyButtons();
-    if (DEFAULT_SHEET_READ_URL) {
-      saveAndPullSheet(true);
-    }
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
